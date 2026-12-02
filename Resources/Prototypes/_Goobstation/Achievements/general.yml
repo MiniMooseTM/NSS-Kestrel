@@ -369,7 +369,7 @@
     - Singularity
     - TeslaEnergyBall
     - MobRatvar
-    - Ratvar
+    # - Ratvar # Kestrel: no entity has this id (upstream Goob typo); MobRatvar above covers it
     - MobNarsie
 
 - type: achievement

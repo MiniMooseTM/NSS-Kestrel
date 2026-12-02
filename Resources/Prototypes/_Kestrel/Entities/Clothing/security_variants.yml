@@ -202,9 +202,9 @@
   name: navy security armored winter coat
   components:
   - type: Sprite
-    sprite: _Kestrel/Clothing/SecurityNavy/OuterClothing/Wintercoats/secvestcoat.rsi
+    sprite: _Kestrel/Clothing/SecurityNavy/OuterClothing/WinterCoats/secvestcoat.rsi
   - type: Clothing
-    sprite: _Kestrel/Clothing/SecurityNavy/OuterClothing/Wintercoats/secvestcoat.rsi
+    sprite: _Kestrel/Clothing/SecurityNavy/OuterClothing/WinterCoats/secvestcoat.rsi
 
 - type: entity
   parent: ClothingOuterCoatWarden

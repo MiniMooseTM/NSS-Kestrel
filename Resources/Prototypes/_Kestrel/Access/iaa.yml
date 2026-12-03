@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Internal Affairs access, ported from Starlight (github.com/ss14Starlight/space-station-14,
+# Resources/Prototypes/_Starlight/Access/law.yml). Replaces Kestrel's old "InternalAffairs" access.
+#
+# Used by: the IAA job, the IAA locker, the sentencing console's Records tab (expunging Low
+# convictions) and the bank administration console.
+# Only in the AllAccess group (Resources/Prototypes/Access/misc.yml, marked # Kestrel), so all-access
+# IDs like the Captain's can open IAA doors. canAddToIdCard: false keeps the HoP's ID console from
+# handing it out. Otherwise only the IAA job's own ID gets it.
+
+- type: accessLevel
+  id: IAA
+  name: id-card-access-level-iaa
+  canAddToIdCard: false

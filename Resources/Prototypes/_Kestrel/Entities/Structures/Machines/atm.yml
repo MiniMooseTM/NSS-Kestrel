@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: ATMs, adapted from New Frontiers' bank ATMs
+# (Resources/Prototypes/_NF/Entities/Structures/atm.yml, AGPL-3.0, New Frontiers Contributors).
+# Sprites: CC0, created by EmoGarbage, reshaded by Checkraze (wall version by sTiKyt), from New Frontiers.
+#
+# Insert an ID card to reach that character's account (PIN if they've set one). Put cash in to
+# deposit it. Code: KestrelAtmSystem / KestrelBankSystem (server), KestrelAtmWindow (client).
+
+- type: entity
+  parent: BaseComputer
+  id: KestrelComputerAtm
+  name: ATM
+  description: Withdraw and deposit credits. Insert your ID card to get started.
+  components:
+  - type: Sprite
+    sprite: _Kestrel/Structures/Machines/atm/atm.rsi
+    noRot: true
+    layers:
+    - map: ["computerLayerBody"]
+      state: icon
+    - map: ["computerLayerScreen"]
+      state: unshaded
+  # BaseComputer's visualizer also drives keyboard and panel layers, which the ATM sprite doesn't have.
+  - type: GenericVisualizer
+    visuals:
+      enum.ComputerVisuals.Powered:
+        computerLayerScreen:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
+  - type: ActivatableUI
+    key: enum.KestrelAtmUiKey.Key
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.KestrelAtmUiKey.Key:
+        type: KestrelAtmBoundUserInterface
+  - type: ItemSlots
+    slots:
+      atm_id:
+        name: kestrel-atm-id-slot
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        ejectOnBreak: true
+        swap: false
+        whitelist:
+          components:
+          - IdCard
+      atm_cash:
+        name: kestrel-atm-cash-slot
+        insertSound: /Audio/Machines/scanning.ogg
+        ejectSound: /Audio/Machines/tray_eject.ogg
+        ejectOnBreak: true
+        swap: false
+        whitelist:
+          components:
+          - Cash
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      atm_id: !type:ContainerSlot
+      atm_cash: !type:ContainerSlot
+  - type: KestrelAtm
+  - type: Computer
+    board: KestrelAtmCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#4fc36b"
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: KestrelAtmCircuitboard
+  name: ATM board
+  description: A computer printed circuit board for an ATM.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: KestrelComputerAtm
+
+# Wall-mounted ATM. Place it on a wall like a sign or a fire alarm.
+- type: entity
+  parent: BaseWallmountMachine
+  id: KestrelComputerAtmWallmount
+  name: ATM
+  suffix: Wallmount
+  description: Withdraw and deposit credits. Insert your ID card to get started.
+  components:
+  - type: Sprite
+    sprite: _Kestrel/Structures/Machines/atm/wall_atm.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: icon
+    - map: ["computerLayerScreen"]
+      state: unshaded
+      shader: unshaded
+  - type: ActivatableUIRequiresPower
+  - type: ActivatableUI
+    key: enum.KestrelAtmUiKey.Key
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.KestrelAtmUiKey.Key:
+        type: KestrelAtmBoundUserInterface
+  - type: ItemSlots
+    slots:
+      atm_id:
+        name: kestrel-atm-id-slot
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        swap: false
+        whitelist:
+          components:
+          - IdCard
+      atm_cash:
+        name: kestrel-atm-cash-slot
+        insertSound: /Audio/Machines/scanning.ogg
+        ejectSound: /Audio/Machines/tray_eject.ogg
+        swap: false
+        whitelist:
+          components:
+          - Cash
+  - type: ContainerContainer
+    containers:
+      atm_id: !type:ContainerSlot
+      atm_cash: !type:ContainerSlot
+  - type: KestrelAtm

@@ -1,0 +1,220 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Security forms for the document printer. Texts originally from Starlight
+# (https://github.com/ss14Starlight/space-station-14).
+#
+# One form = one entry. To add a form, copy an entry and change it:
+#   id:         unique name (no spaces)
+#   code:       short reference shown in the list, e.g. SEC-07
+#   name:       the title
+#   department: which filter it appears under (any text; a new department appears automatically)
+#   info:       when to use it (the "?" button)
+#   text: |     the paper text, indented 4 spaces under "text:". Spacing is kept exactly.
+#               [form] [signature] [check] [datetime] all work.
+# Optional:
+#   emagged: true     only listed on an emagged printer
+#   paper: Paper      print on plain paper instead of the NT-CC paper
+
+- type: kestrelForm
+  id: ArrestReport
+  code: SEC-01
+  name: "Arrest Report"
+  department: Security
+  info: "Records an arrest: who, why, when, and the charges."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                            [bold]SECURITY ARREST REPORT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Arrestee: [form]
+
+     Arrest reason or complaining witnesses: [form]
+
+     Estimated time of arrest: [form]
+
+     Arresting officer: [form]
+
+     The arrestee was: [check] detained; [check] paroled; [check] released
+
+     Charges filed, if any: [form]
+
+     Duration of detention, if applicable: [form]
+
+     Additional remarks: [form]
+
+     ─────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: CriminalComplaint
+  code: SEC-02
+  name: "Criminal Complaint"
+  department: Security
+  info: "Reports a crime to Security."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                             [bold]CRIMINAL COMPLAINT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], believe that the following person has violated Corporate Law.
+
+     Name of violator: [form]
+
+     Description of misconduct: [form]
+
+     Criminal charges:
+
+    ⠀• [form]
+    ⠀• [form]
+    ⠀• [form]
+    ⠀• [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: EquipmentPermit
+  code: SEC-03
+  name: "Equipment Permit"
+  department: Security
+  info: "Permits a crew member to carry restricted equipment."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                           [bold]EQUIPMENT PERMIT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Permit Holder: [signature]
+
+     Item: [form]
+     Sub Items: [form]
+     Item Origin: [form]
+
+     Item Tier Level: [form]
+     Weapon or Combat Equipment Permit Yes / No : [form]
+
+     Reason for Permit Issue: [form]
+     Terms & Conditions of Use: [form]
+
+     I, [signature], accept the terms of use, restrictions, and legal responsibilities associated with possessing this item, and hereby swear that all information contained herein is true, accurate, and filled out strictly in accordance with official station permit standards under penalty of forgery.
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: SearchWarrant
+  code: SEC-04
+  name: "Search Warrant"
+  department: Security
+  info: "Authorises a search of a person, area or belongings."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                             [bold]SEARCH WARRANT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], authorize the search of the following person and/or location
+
+     The affidavit below, sworn and subscribed before me, [signature], has established probable cause for this search warrant, which the Security Department is ordered to execute as follows:
+
+     Name of searched person: [form]
+
+     Position of searched person: [form]
+
+     Reason for search: [form]
+
+     Scope of property to be confiscated:
+
+    ⠀[check] Contraband
+    ⠀[check] Items believed to have been involved in a crime
+    ⠀[check] Misappropriated equipment
+    ⠀[check] Other, specify: [form]
+
+     Disposition of property: All property seized pursuant to this search warrant shall be remanded into the custody of the Warden's office, pending further orders by Command.
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: OrderOfMandatoryParole
+  code: SEC-05
+  name: "Order of Mandatory Parole"
+  department: Security
+  info: "Releases a prisoner on parole, with conditions."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                         [bold]ORDER OF MANDATORY PAROLE[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Parolee: [form]
+
+     Parole ordered by: [form]
+
+     Upon granting of parole, the Parolee shall enter into a position in the Service Department.
+
+     Failure to perform the duties of this position may result in re-imprisonment.
+
+     Position: [form]
+
+     Additional terms of parole: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: ExecutionDNROrder
+  code: SEC-06
+  name: "Execution & DNR Order"
+  department: Security
+  info: "Authorises an execution and marks the body Do Not Revive."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀             [bold]EXECUTION AND DO-NOT-REVIVE ORDER[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Name of Prisoner:  [form]
+     Former position of Prisoner: [form]
+
+     Crimes committed:
+     ⠀• [form]
+
+     Reason for the execution and DNR:
+     ⠀• [form]
+
+     Authority ordering the Execution (Name + Position): [signature]
+
+    ⠀ [italic]This order can only be issued by the (Acting) Captain of the[/italic]
+    ⠀ [italic]station. If a Magistrate is present, they can overrule the Captain[/italic]
+    ⠀ [italic]on the decision, and their stamp is required.[/italic]
+    ⠀ [italic]The prisoner is to remain securely restrained until the execution.[/italic]
+    ⠀ [italic]The execution method may be chosen by the prisoner, to the[/italic]
+    ⠀ [italic]extent permissible under law, and must be as humane as possible.[/italic]
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]

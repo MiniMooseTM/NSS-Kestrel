@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from Aurora.3 at https://github.com/Aurorastation/Aurora.3/blob/50e7bfcd8035761ae340d7d3aedb8e49414148d2/icons/obj/structure/platforms.dmi",
+    "copyright": "Taken from Aurora.3 at https://github.com/Aurorastation/Aurora.3/blob/50e7bfcd8035761ae340d7d3aedb8e49414148d2/icons/obj/structure/platforms.dmi. The *_black states are darker recolours of the same sprites, added for NSS-Kestrel",
     "size": {
         "x": 32,
         "y": 32
@@ -45,6 +45,26 @@
         },
         {
             "name": "platform_cutout_dark",
+            "directions": 4
+        },
+        {
+            "name": "platform_black",
+            "directions": 4
+        },
+        {
+            "name": "platform_deco_black",
+            "directions": 8
+        },
+        {
+            "name": "ledge_black",
+            "directions": 4
+        },
+        {
+            "name": "ledge_deco_black",
+            "directions": 8
+        },
+        {
+            "name": "platform_cutout_black",
             "directions": 4
         },
         {

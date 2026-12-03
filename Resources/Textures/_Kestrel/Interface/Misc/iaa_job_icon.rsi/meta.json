@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Starlight, TG Station, Paradise. Soviet and TSF from: https://github.com/ParadiseSS13/Paradise | IAA: Chim | Ported from Starlight (github.com/ss14Starlight/space-station-14) for NSS-Kestrel",
+  "size": {
+    "x": 8,
+    "y": 8
+  },
+  "states": [
+    {
+      "name": "IAA"
+    }
+  ]
+}

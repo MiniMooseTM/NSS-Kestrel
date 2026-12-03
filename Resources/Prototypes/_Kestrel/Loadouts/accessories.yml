@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel accessory loadout pages.
+# Accessories spawn in the backpack (storage: back) and are attached to the uniform when starting gear finishes
+# (SharedKestrelAccessorySystem, StartingGearEquippedEvent). The backpack avoids filling the player's hands.
+#
+# Pages:
+# - KestrelAccessories: on every job.
+# - KestrelAccessories<Department>: on that department's jobs. Add one when the department has content.
+
+# Loadouts
+
+- type: loadout
+  id: KestrelLoadoutTieRed
+  dummyEntity: KestrelAccessoryTieRed
+  storage:
+    back:
+    - KestrelAccessoryTieRed
+
+- type: loadout
+  id: KestrelLoadoutTieSci
+  dummyEntity: KestrelAccessoryTieSci
+  storage:
+    back:
+    - KestrelAccessoryTieSci
+
+- type: loadout
+  id: KestrelLoadoutTieDet
+  dummyEntity: KestrelAccessoryTieDet
+  storage:
+    back:
+    - KestrelAccessoryTieDet
+
+# Pages
+
+- type: loadoutGroup
+  id: KestrelAccessories
+  name: loadout-group-kestrel-accessories
+  minLimit: 0
+  maxLimit: 3
+  loadouts:
+  - KestrelLoadoutTieRed
+
+- type: loadoutGroup
+  id: KestrelAccessoriesScience
+  name: loadout-group-kestrel-accessories-science
+  minLimit: 0
+  maxLimit: 3
+  loadouts:
+  - KestrelLoadoutTieSci
+
+- type: loadoutGroup
+  id: KestrelAccessoriesSecurity
+  name: loadout-group-kestrel-accessories-security
+  minLimit: 0
+  maxLimit: 3
+  loadouts:
+  - KestrelLoadoutTieDet

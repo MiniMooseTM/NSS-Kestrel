@@ -729,7 +729,7 @@
 - type: entity
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitLawyerRed
-  name: red lawyer suit
+  name: red suit
   description: A flashy red suit worn by lawyers and show-offs.
   components:
   - type: Sprite
@@ -740,7 +740,7 @@
 - type: entity
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitLawyerBlue
-  name: blue lawyer suit
+  name: blue suit
   description: A flashy blue suit worn by lawyers and show-offs.
   components:
   - type: Sprite
@@ -751,7 +751,7 @@
 - type: entity
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitLawyerBlack
-  name: black lawyer suit
+  name: black suit
   description: A subtle black suit worn by lawyers and gangsters.
   components:
   - type: Sprite
@@ -762,7 +762,7 @@
 - type: entity
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitLawyerPurple
-  name: purple lawyer suit
+  name: purple suit
   description: A stylish purple piece worn by lawyers and show people.
   components:
   - type: Sprite
@@ -773,8 +773,8 @@
 - type: entity
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitLawyerGood
-  name: good lawyer's suit
-  description: A tacky suit perfect for a CRIMINAL lawyer!
+  name: cheap suit
+  description: A tacky suit perfect for a greasy professional!
   components:
     - type: Sprite
       sprite: Clothing/Uniforms/Jumpsuit/lawyergood.rsi

@@ -41,6 +41,7 @@
   - Paramedic #Kestrel
   - Virology #Kestrel
   - Surgery #Kestrel
+  - IAA # Kestrel: all-access IDs (Captain, CentCom) open IAA doors
 
 - type: accessGroup
   id: General

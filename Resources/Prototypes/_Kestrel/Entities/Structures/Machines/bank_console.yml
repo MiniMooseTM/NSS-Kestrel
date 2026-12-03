@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: bank administration console.
+# Captain, Head of Personnel and Internal Affairs insert someone's ID card to see their account and
+# history, open a temporary account (refugees, ghost roles), add or take funds (to/from a department
+# budget, another crew account, or Central Command, Captain only), and suspend accounts.
+# Code: KestrelBankConsoleSystem (server), KestrelBankConsoleWindow (client).
+
+- type: entity
+  parent: BaseComputer
+  id: KestrelComputerBankConsole
+  name: bank administration console
+  description: Manages crew bank accounts. Command and Internal Affairs access required.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: transfer
+    - map: ["computerLayerKeys"]
+      state: id_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  # Opening the menu needs one of these (each list is an "or"). The server checks again for every
+  # action, and the Central Command account needs Captain access.
+  - type: AccessReader
+    access: [["Captain"], ["HeadOfPersonnel"], ["IAA"]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.KestrelBankConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.KestrelBankConsoleUiKey.Key:
+        type: KestrelBankConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ItemSlots
+    slots:
+      bank_id:
+        name: kestrel-bank-console-id-slot
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        ejectOnBreak: true
+        swap: false
+        whitelist:
+          components:
+          - IdCard
+  - type: ContainerContainer
+    containers:
+      bank_id: !type:ContainerSlot
+      board: !type:Container
+  - type: KestrelBankConsole
+  - type: Computer
+    board: KestrelBankConsoleCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 3.0
+    color: "#4fc36b"
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: KestrelBankConsoleCircuitboard
+  name: bank administration console board
+  description: A computer printed circuit board for a bank administration console.
+  components:
+  - type: Sprite
+    state: cpu_command
+  - type: ComputerBoard
+    prototype: KestrelComputerBankConsole

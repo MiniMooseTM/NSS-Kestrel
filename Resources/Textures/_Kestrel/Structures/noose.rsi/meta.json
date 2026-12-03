@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from Aurorastation at https://github.com/Aurorastation/Aurora.3 (icons/obj/noose.dmi)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "noose"
+    },
+    {
+      "name": "noose_overlay"
+    }
+  ]
+}

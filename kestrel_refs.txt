@@ -1,0 +1,130 @@
+﻿D:\SS14\NSS-Kestrel\Resources\Prototypes\Catalog\Fills\Items\briefcases.yml:32: - id: ClothingNeckTieRed |         - id: ClothingHandsGlovesLatex
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Catalog\Fills\Lockers\heads.yml:135: - id: ClothingNeckGoldmedal |     - id: DoorRemoteService
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Catalog\Fills\Lockers\security.yml:175: - id: ClothingNeckTieDet |     - !type:GroupSelector #Goob, if you want the other one, get it from detvend
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Catalog\VendingMachines\Inventories\detdrobe.yml:15: ClothingNeckTieDet: 2 |     ClothingHeadHatFedoraGrey: 2
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Catalog\VendingMachines\Inventories\scidrobe.yml:15: ClothingNeckTieSci: 3 |     ClothingHeadsetScience: 3
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:5: id: ClothingNeckBronzeheart |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalBronzeheart
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:32: id: ClothingNeckGoldmedal |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalGold
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:53: stealGroup: ClothingNeckGoldmedal |   - type: Tag
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:61: id: ClothingNeckCargomedal |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalCargo
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:88: id: ClothingNeckEngineermedal |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalEngineer
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:115: id: ClothingNeckMedicalmedal |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalMedical
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:142: id: ClothingNeckSciencemedal |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalScience
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:169: id: ClothingNeckSecuritymedal |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalSecurity
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:196: id: ClothingNeckClownmedal |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalClown
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\medals.yml:217: stealGroup: ClothingNeckClownmedal |   - type: Tag
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\ties.yml:13: id: ClothingNeckTieRed |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryTieRed
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\ties.yml:34: id: ClothingNeckTieDet |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryTieDet
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Clothing\Neck\ties.yml:46: id: ClothingNeckTieSci |   categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryTieSci
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Markers\Spawners\Random\maintenance.yml:66: - id: ClothingNeckTieRed |       - id: ClothingOuterCoatGentle
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Objects\Misc\medalcase.yml:30: - id: ClothingNeckGoldmedal |         - id: ClothingNeckBronzeheart
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Objects\Misc\medalcase.yml:31: - id: ClothingNeckBronzeheart |         - id: ClothingNeckCargomedal
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Objects\Misc\medalcase.yml:32: - id: ClothingNeckCargomedal |         - id: ClothingNeckEngineermedal
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Objects\Misc\medalcase.yml:33: - id: ClothingNeckEngineermedal |         - id: ClothingNeckMedicalmedal
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Objects\Misc\medalcase.yml:34: - id: ClothingNeckMedicalmedal |         - id: ClothingNeckSciencemedal
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Objects\Misc\medalcase.yml:35: - id: ClothingNeckSciencemedal |         - id: ClothingNeckSecuritymedal
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Objects\Misc\medalcase.yml:36: - id: ClothingNeckSecuritymedal |         - id: ClothingNeckClownmedal
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Entities\Objects\Misc\medalcase.yml:37: - id: ClothingNeckClownmedal |         - id: ClothingNeckMimemedal # goob
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\Jobs\Science\scientist.yml:42: neck: ClothingNeckTieSci | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\Jobs\Security\detective.yml:19: neck: ClothingNeckTieDet | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:3: - type: roleLoadout |   id: JobCaptain
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:25: - type: roleLoadout |   id: JobHeadOfPersonnel
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:47: - type: roleLoadout |   id: JobBorg
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:52: - type: roleLoadout |   id: JobStationAi
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:58: - type: roleLoadout |   id: JobPassenger
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:81: - type: roleLoadout |   id: JobBartender
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:101: - type: roleLoadout |   id: JobServiceWorker
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:119: - type: roleLoadout |   id: JobChef
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:140: - type: roleLoadout |   id: JobLibrarian
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:158: - type: roleLoadout |   id: JobLawyer
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:177: - type: roleLoadout |   id: JobChaplain
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:201: - type: roleLoadout |   id: JobJanitor
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:222: - type: roleLoadout |   id: JobBotanist
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:242: - type: roleLoadout |   id: JobClown
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:263: - type: roleLoadout |   id: JobMime
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:288: - type: roleLoadout |   id: JobMusician
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:310: - type: roleLoadout |   id: JobQuartermaster
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:332: - type: roleLoadout |   id: JobCargoTechnician
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:354: - type: roleLoadout |   id: JobSalvageSpecialist
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:376: - type: roleLoadout |   id: JobChiefEngineer
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:397: - type: roleLoadout |   id: JobTechnicalAssistant
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:414: - type: roleLoadout |   id: JobStationEngineer
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:435: - type: roleLoadout |   id: JobAtmosphericTechnician
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:457: - type: roleLoadout |   id: JobResearchDirector
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:481: - type: roleLoadout |   id: JobScientist
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:506: - type: roleLoadout |   id: JobResearchAssistant
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:526: - type: roleLoadout |   id: JobHeadOfSecurity
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:551: - type: roleLoadout |   id: JobWarden
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:575: - type: roleLoadout |   id: JobSecurityOfficer
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:600: - type: roleLoadout |   id: JobDetective
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:622: - type: roleLoadout |   id: JobSecurityCadet
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:643: - type: roleLoadout |   id: JobChiefMedicalOfficer
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:667: - type: roleLoadout |   id: JobMedicalDoctor
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:691: - type: roleLoadout |   id: JobMedicalIntern
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:709: - type: roleLoadout |   id: JobChemist
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:731: - type: roleLoadout |   id: JobParamedic
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:755: - type: roleLoadout |   id: JobReporter
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:774: - type: roleLoadout |   id: JobPsychologist
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:797: - type: roleLoadout |   id: RoleSurvivalVoxSupport
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:805: - type: roleLoadout |   id: RoleSurvivalVoxTank
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:810: - type: roleLoadout |   id: RoleSurvivalStandard
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:817: - type: roleLoadout |   id: RoleSurvivalClown
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:823: - type: roleLoadout |   id: RoleSurvivalExtended
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:830: - type: roleLoadout |   id: RoleSurvivalMedical
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:837: - type: roleLoadout |   id: RoleSurvivalSecurity
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:844: - type: roleLoadout |   id: RoleSurvivalSyndicate
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:851: - type: roleLoadout |   id: RoleSurvivalMilitaryDouble
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:856: - type: roleLoadout |   id: RoleSurvivalNukie
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:863: - type: roleLoadout |   id: RoleSurvivalEVA
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Loadouts\role_loadouts.yml:869: - type: roleLoadout |   id: RoleSurvivalSpaceNinja
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Objectives\stealTargetGroups.yml:286: id: ClothingNeckGoldmedal |   name: steal-target-groups-clothing-neck-goldmedal
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Objectives\stealTargetGroups.yml:293: id: ClothingNeckClownmedal |   name: steal-target-groups-clothing-neck-clownmedal
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Objectives\thief.yml:345: stealGroup: ClothingNeckGoldmedal |   - type: Objective
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Objectives\thief.yml:356: stealGroup: ClothingNeckClownmedal |   - type: Objective
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Recipes\Lathes\Packs\clothing.yml:182: - ClothingNeckTieRed |   - ClothingNeckTieDet
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Recipes\Lathes\Packs\clothing.yml:183: - ClothingNeckTieDet |   - ClothingNeckTieSci
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Recipes\Lathes\Packs\clothing.yml:184: - ClothingNeckTieSci | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Recipes\Lathes\clothing.yml:915: id: ClothingNeckTieRed |   result: ClothingNeckTieRed
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Recipes\Lathes\clothing.yml:916: result: ClothingNeckTieRed | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Recipes\Lathes\clothing.yml:920: id: ClothingNeckTieDet |   result: ClothingNeckTieDet
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Recipes\Lathes\clothing.yml:921: result: ClothingNeckTieDet | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Recipes\Lathes\clothing.yml:925: id: ClothingNeckTieSci |   result: ClothingNeckTieSci
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Recipes\Lathes\clothing.yml:926: result: ClothingNeckTieSci | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Antags\ninja.yml:55: neck: ClothingNeckGoldmedal | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\CentComm\deathsquad.yml:63: neck: ClothingNeckBronzeheart | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\CentComm\emergencyresponseteam.yml:105: neck: ClothingNeckBronzeheart | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\CentComm\emergencyresponseteam.yml:290: neck: ClothingNeckEngineermedal | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\CentComm\emergencyresponseteam.yml:481: neck: ClothingNeckSecuritymedal | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\Fun\visitors_startinggear.yml:303: neck: ClothingNeckTieDet |     id: VisitorPDA
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\Fun\visitors_startinggear.yml:322: neck: ClothingNeckTieDet |     id: VisitorPDA
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\Fun\visitors_startinggear.yml:722: neck: ClothingNeckTieRed |     id: VisitorPDA
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\Fun\visitors_startinggear.yml:900: neck: ClothingNeckTieSci |     id: VisitorPDA
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\Fun\visitors_startinggear.yml:929: neck: ClothingNeckTieSci |     id: VisitorPDA
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\Fun\visitors_startinggear.yml:961: neck: ClothingNeckTieSci |     id: VisitorPDA
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\Science\scientist.yml:36: neck: ClothingNeckTieSci |     outerClothing: ClothingOuterCoatRnd
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\Security\detective.yml:57: neck: ClothingNeckTieDet |     gloves: ClothingHandsGlovesForensic
+D:\SS14\NSS-Kestrel\Resources\Prototypes\Roles\Jobs\Wildcards\reporter.yml:38: neck: ClothingNeckTieRed |     gloves: ClothingHandsGlovesFingerless
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Achievements\milestones.yml:6: icon: { entity: ClothingNeckBronzeheart } |   condition: !type:SpawnCondition
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Achievements\milestones.yml:14: icon: { entity: ClothingNeckCargomedal } |   condition: !type:SpawnCondition
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Achievements\milestones.yml:23: icon: { entity: ClothingNeckGoldmedal } |   condition: !type:SpawnCondition
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Achievements\survival.yml:6: icon: { entity: ClothingNeckBronzeheart } |   condition: !type:RoundEndCondition
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Achievements\survival.yml:17: icon: { entity: ClothingNeckGoldmedal } |   condition: !type:RoundEndCondition
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:3: - type: roleLoadout |   id: JobNanotrasenRepresentative
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:25: - type: roleLoadout |   id: JobBlueshieldOfficer
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:46: - type: roleLoadout |   id: JobNanotrasenCareerTrainer
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:67: - type: roleLoadout |   id: RoleSurvivalNukieHonkops
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:74: - type: roleLoadout |   id: JobRoboticist
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:95: - type: roleLoadout |   id: JobBrigmedic
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:117: - type: roleLoadout |   id: JobRadioHost
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:134: - type: roleLoadout |   id: RoleSurvivalPlasmaTank
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:141: - type: roleLoadout |   id: JobSecurityClown
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:148: - type: roleLoadout |   id: JobCommandMaid
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:155: - type: roleLoadout |   id: JobPartyMaker
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts.yml:163: - type: roleLoadout |   id: JobVirologist
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Loadouts\role_loadouts_antag.yml:1: - type: roleLoadout |   id: AntagTraitor
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Goobstation\Roles\Jobs\Crew\roboticist.yml:33: neck: ClothingNeckTieSci |     outerClothing: ClothingOuterCoatRobo
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Kestrel\Entities\Clothing\Accessories\medals.yml:38: stealGroup: ClothingNeckGoldmedal # same steal objective as the Goob medal | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Kestrel\Entities\Clothing\Accessories\medals.yml:136: stealGroup: ClothingNeckClownmedal # same steal objective as the Goob medal | 
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Kestrel\Jobs\iaa.yml:68: - type: roleLoadout |   id: JobIAA
+D:\SS14\NSS-Kestrel\Resources\Prototypes\_Lavaland\Loadouts\role_loadouts.yml:1: - type: roleLoadout |   id: JobShaftMiner
+D:\SS14\NSS-Kestrel\Content.IntegrationTests\Tests\Preferences\LoadoutTests.cs:32: - type: roleLoadout |   id: JobLoadoutTester

@@ -43,6 +43,7 @@
     back:
     - Flash
     - MagazinePistol
+    - KestrelMagazinePistolRubber
 
 - type: chameleonOutfit
   id: SecurityOfficerChameleonOutfit

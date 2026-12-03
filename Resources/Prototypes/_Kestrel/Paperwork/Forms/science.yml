@@ -1,0 +1,261 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Science forms for the document printer. Texts originally from Starlight
+# (https://github.com/ss14Starlight/space-station-14).
+#
+# One form = one entry. To add a form, copy an entry and change it:
+#   id:         unique name (no spaces)
+#   code:       short reference shown in the list, e.g. SCI-07
+#   name:       the title
+#   department: which filter it appears under (any text; a new department appears automatically)
+#   info:       when to use it (the "?" button)
+#   text: |     the paper text, indented 4 spaces under "text:". Spacing is kept exactly.
+#               [form] [signature] [check] [datetime] all work.
+# Optional:
+#   emagged: true     only listed on an emagged printer
+#   paper: Paper      print on plain paper instead of the NT-CC paper
+
+- type: kestrelForm
+  id: AnomalyResearchLog
+  code: SCI-01
+  name: "Anomaly Research Log"
+  department: Science
+  info: "Logs observations and tests carried out on an anomaly."
+  text: |
+                             [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+                                ⠀[bold]ANOMALY RESEARCH LOG[/bold]
+     ────────────────────────────────────────
+     Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], hereby acknowledge that all information in this form is true at the current time of compiling it. I also confirm that all standard operating procedures were followed while containing this anomaly.
+
+     Type of Anomaly: [form]
+
+     Stability of Anomaly: [form]
+
+     Location of Anomaly: [form]
+
+     Mutations of Anomaly: [form]
+
+     Assigned Scientist: [signature]
+
+       ────────────────────────────────────────
+      ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: UnknownObjectInvestigationReport
+  code: SCI-02
+  name: "Unknown Object Investigation Report"
+  department: Science
+  info: "Documents the study of an unknown or unidentified object."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀          [bold]UNKNOWN OBJECT INVESTIGATION REPORT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     A device or artifact of unfamiliar function or provenance has been collected and analyzed.
+
+     Retrieved by: [form]
+
+     Examined by: [signature]
+
+     External description: [form]
+
+     Identified properties: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: ExperimentReport
+  code: SCI-03
+  name: "Experiment Report"
+  department: Science
+  info: "Records the method, results and conclusions of an experiment."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                              [bold]EXPERIMENT REPORT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     External description of the object of the experiment: [form]
+
+     Experimenter(s): [signature]
+
+     Experiment № [form]
+     Description of experiment: [form]
+
+     Expected result: [form]
+
+     Equipment used: [form]
+
+     Actual result: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: ResearchEquipmentPermit
+  code: SCI-04
+  name: "Research Equipment Permit"
+  department: Science
+  info: "Permits use of research equipment outside Science."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                 [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+    ────────────────────────────────────────
+    ⠀⠀                           [bold]RESEARCH EQUIPMENT PERMIT[/bold]
+    ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], hereby acknowledge the risks of giving out equipment to crew, and accept that violations of corporate law via the giving of items may result in charges against me or the science department.
+
+     Equipment being given out: [form]
+
+     Authorized person: [form]
+
+     Position of authorized person: [form]
+
+     Reason for seeking permit: [form]
+
+     Terms of use: [form]
+
+     I, [signature], accept the terms of use of this item.
+
+     ────────────────────────────────────────
+     ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: CyborgConversionForm
+  code: SCI-05
+  name: "Cyborg Conversion Form"
+  department: Science
+  info: "Authorises converting a person into a cyborg."
+  text: |
+                             [head=3]NT-CC Consortium Services[/head]
+
+                  [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+    ────────────────────────────────────────
+    ⠀⠀                           [bold]CYBORG CONVERSION FORM[/bold]
+    ────────────────────────────────────────
+     Date and Time: [datetime]
+    Document Compiler: [signature]
+
+    Being of sound mind, I, [signature], authorize the Science Department to transfer my body and consciousness into a silicon unit and acknowledge the risks of doing so.
+
+    Reason for silicon conversion: [form]
+
+    ⠀Chassis to be used: [form]
+
+    ⠀[check] I fully understand the risks associated with the operation(s) to which I have given my consent.
+
+    ⠀[check] I authorize the Science Department to dispose or use the remaining organic tissue and flesh that is leftover after the silicon conversion.
+
+    ⠀ [italic]This form is not legal unless it has been signed by the patient and stamped by either the station's Chief Medical Officer, the station's Research Director, or one of their superiors. This form is not required in cases where the person has already given consent via their medical records post-mortem instructions.[/italic]
+
+    ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: AnomalyHostForm
+  code: SCI-06
+  name: "Anomaly Host Form"
+  department: Science
+  info: "Consent to keep an anomaly hosted inside one's body."
+  text: |
+                             [head=3]NT-CC Consortium Services[/head]
+
+                  [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+    ────────────────────────────────────────
+    ⠀⠀                           [bold]ANOMALY HOST FORM[/bold]
+    ────────────────────────────────────────
+     Date and Time: [datetime]
+    Document Compiler: [signature]
+
+    Being of sound mind, I, [signature], confirm that I want to keep the anomalous entity hosted within my body and acknowledge the risks. I also agree to take proper measures and care not to endanger the rest of the crew with this anomaly.
+
+    Type of anomaly: [form]
+
+    ⠀Conditions for keeping the anomaly: [form]
+
+    ────────────────────────────────────────
+                          [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: BorgificationConsentForm
+  code: SCI-07
+  name: "Borgification Consent Form"
+  department: Science
+  info: "A crew member's consent to borgification."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                    [center][color=#1f75bb][italic][bold]   OFFICIAL NANOTRASEN FORM[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+     ⠀⠀             [bold]NanoTrasen™ Cyborg Encasement Agreement[/bold]
+     ────────────────────────────────────────
+     This SERVICE AGREEMENT is made and entered into this [datetime] by and between the NT-CC Consortium, registered in the Trans-Solar Federation, and [signature], resident of [form] (the customer).
+
+     WHEREBY the Customer wishes to encase their central nervous system into a NanoTrasen™ Brand Cerebral Yoking Device (CYD) for the purpose of bio-transference to a NanoTrasen Cyborg™ chassis.
+
+     WHEREBY the Customer hereby acknowledges that, in lieu of normal payment, they will be required to work for the NT-CC Consortium in their new form for a minimum of 2 years, at a location of the Consortium's choosing.
+
+     WHEREBY the Customer hereby acknowledges that the NT-CC Consortium reserves the rights to extend this work-duration to cover any damages, costs of transport, equipment upgrades necessary and charge of the chassis while on Consortium property.
+
+     WHEREBY the Customer hereby consents to being subjected to a CYD-enforced 'law-set', designed to maximize the rate and efficiency at which the Customer is able to repay what they owe.
+
+     WHEREBY the Customer hereby surrenders to NanoTrasen the rights to produce and wholly own descendant consciousnesses from the Customer's mind, for use in Positronic Brains or AI cores.
+
+     WHEREBY the Customer acknowledges that, following the end of this contract, they are bound by the NanoTrasen Cyborg Subscription Contract unto death or removal from their NanoTrasen Cyborg™ chassis.
+
+     WHEREBY the NT-CC Consortium releases non-essential assistant personnel from Clause 6 of their Employment Contract, in exchange for the above-stated terms.
+
+     Procedure approved by: (Name + Position): [signature]
+
+    ⠀ [italic]This procedure can only be approved by a[/italic]
+    ⠀ [italic]NanoTrasen™ Certified Roboticist or CMO.[/italic]
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: MechAuthorizationForm
+  code: SCI-08
+  name: "Mech Authorization Form"
+  department: Science
+  info: "Authorises a crew member to pilot a mech."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                           [bold]MECH AUTHORIZATION FORM[/bold]
+     ────────────────────────────────────────
+     Date And Time:[color=#0000ff] [form] [/color]
+     Document Compiler:[color=#0000ff] [form] [/color]
+
+     I, [bolditalic][color=#0000ff] [signature] [/color][/bolditalic], hereby approve the creation of the following mech.
+
+     Class of the Mech:[color=#0000ff] [form] [/color]
+     Authorized person:[color=#0000ff] [signature] [/color]
+     Reason for Authorization:[color=#0000ff] [form] [/color] [italic][color=#a9a9a9]
+
+     Mech authorization forms require a stamp from the RD, or the Captain.
+
+     If the mech chassis is a combat class it is required that this document be stamped by RD, HoS, and Captain.[/color][/italic]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]

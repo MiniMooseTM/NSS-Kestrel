@@ -1,0 +1,79 @@
+# Kestrel: .35 auto rubber ammunition for the MK58 and other .35 pistols.
+# Light bruising plus stamina damage: a few hits knock someone down instead of killing them.
+
+# 1. The bullet that flies. Copies the practice bullet (its look and basics) and changes the hit.
+- type: entity
+  parent: BaseBulletPractice
+  id: KestrelBulletPistolRubber
+  categories: [ HideSpawnMenu ]        # projectiles aren't spawned by hand
+  name: bullet (.35 auto rubber)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 3                       # a bruise, not a wound
+  - type: StaminaDamageOnCollide
+    damage: 20                         # same stamina hit as a disabler bolt here
+
+# 2. The cartridge you load. Copies the normal .35 cartridge, so it keeps the CartridgePistol
+#    tag, which is what lets it fit in .35 magazines.
+- type: entity
+  parent: BaseCartridgePistol
+  id: KestrelCartridgePistolRubber
+  name: cartridge (.35 auto rubber)
+  description: A .35 auto cartridge with a rubber projectile. Hurts, knocks people down, rarely kills.
+  components:
+  - type: CartridgeAmmo
+    proto: KestrelBulletPistolRubber   # must match the bullet's id above
+  - type: Sprite
+    layers:
+      - state: base
+        map: [ "enum.AmmoVisualLayers.Base" ]
+      - state: tip
+        map: [ "enum.AmmoVisualLayers.Tip" ]
+        color: "#2b2b2b"               # black tip so it's easy to tell apart
+
+# 3. The magazine. Copies the normal pistol magazine (12 rounds) and fills it with rubber.
+- type: entity
+  parent: BaseMagazinePistol
+  id: KestrelMagazinePistolRubber
+  name: pistol magazine (.35 auto rubber)
+  description: 12-round single-stack magazine for pistols, loaded with rubber rounds.
+  components:
+  - type: BallisticAmmoProvider
+    proto: KestrelCartridgePistolRubber
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: stripe
+      color: "#132481"                 # blue stripe marks it as rubber
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      - state: inhand-left-stripe
+        color: "#132481"
+      right:
+      - state: inhand-right-mag
+      - state: inhand-right-stripe
+        color: "#132481"
+
+# 4. A box of spare rounds. Uses the box sprite's existing "rubber" label.
+- type: entity
+  parent: BaseMagazineBoxPistol
+  id: KestrelMagazineBoxPistolRubber
+  name: ammunition box (.35 auto rubber)
+  description: A cardboard box of .35 auto rounds. Intended to hold less-lethal rubber ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: KestrelCartridgePistolRubber
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: rubber

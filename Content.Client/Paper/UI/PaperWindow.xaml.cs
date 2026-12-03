@@ -14,6 +14,7 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Utility;
 using Robust.Client.UserInterface.RichText;
 using Content.Client.UserInterface.RichText;
+using Content.Client._Kestrel.Paper; // Kestrel: [datetime]
 using Robust.Shared.Input;
 
 namespace Content.Client.Paper.UI
@@ -51,6 +52,7 @@ namespace Content.Client.Paper.UI
 
         public event Action<string>? OnSaved;
         public event Action<int>? OnSignatureRequested; // Starlight-edit
+        public event Action<int>? OnDateTimeRequested; // Kestrel: [datetime]
 
         private int _MaxInputLength = -1;
         public int MaxInputLength
@@ -235,6 +237,7 @@ namespace Content.Client.Paper.UI
                 FormTagHandler.FontLineHeight = fontLineHeight;
                 SignatureTagHandler.FontLineHeight = fontLineHeight;
                 CheckTagHandler.FontLineHeight = fontLineHeight;
+                DateTimeTagHandler.FontLineHeight = fontLineHeight; // Kestrel
 
                 // This positions the texture so the font baseline is on the bottom:
                 _paperContentTex.ExpandMarginTop = font.GetDescent(UIScale);
@@ -302,6 +305,7 @@ namespace Content.Client.Paper.UI
             FormTagHandler.ResetFormCounter();
             SignatureTagHandler.ResetSignatureCounter();
             CheckTagHandler.ResetCheckCounter();
+            DateTimeTagHandler.ResetDateTimeCounter(); // Kestrel
 
             var fm = new FormattedMessage();
             fm.AddMarkupPermissive(state.Text);
@@ -396,7 +400,7 @@ namespace Content.Client.Paper.UI
         /// <returns>Text with unfilled tags removed</returns>
         public static string CleanUnfilledTags(string text)
         {
-            return text.Replace("[form]", string.Empty).Replace("[signature]", string.Empty);
+            return text.Replace("[form]", string.Empty).Replace("[signature]", string.Empty).Replace("[datetime]", string.Empty); // Kestrel: + [datetime]
         }
 
         /// <summary>
@@ -472,6 +476,17 @@ namespace Content.Client.Paper.UI
         {
             OnSignatureRequested?.Invoke(signatureIndex);
         }
+
+        // Kestrel start: [datetime]
+        /// <summary>
+        /// Asks the server to replace a [datetime] tag with the station date and shift time.
+        /// </summary>
+        /// <param name="dateTimeIndex">Zero-based index of which [datetime] tag to replace</param>
+        public void SendDateTimeRequest(int dateTimeIndex)
+        {
+            OnDateTimeRequested?.Invoke(dateTimeIndex);
+        }
+        // Kestrel end
 
         /// <summary>
         /// Finds a form button by index for visual feedback.
@@ -738,7 +753,8 @@ namespace Content.Client.Paper.UI
             var formCount = CountOccurrences(text, "[form]");
             var signatureCount = CountOccurrences(text, "[signature]");
             var checkCount = CountOccurrences(text, "[check]");
-            return formCount + signatureCount + checkCount;
+            var dateTimeCount = CountOccurrences(text, "[datetime]"); // Kestrel
+            return formCount + signatureCount + checkCount + dateTimeCount; // Kestrel: + dateTimeCount
         }
 
         /// <summary>

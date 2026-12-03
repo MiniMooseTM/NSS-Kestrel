@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: extra Medical access levels.
+#
+# Already used by: the Medical and AllAccess groups (Resources/Prototypes/Access/medical.yml and
+# misc.yml, marked # Kestrel), the CMO job (Virology), the Medical Doctor's extended access (Virology)
+# and the access configurator. No door uses them yet: virology airlocks still take Medical access
+# (DoorElectronicsMedical). The HoP's ID console can grant both.
+
+- type: accessLevel
+  id: Virology
+  name: id-card-access-level-virology
+
+- type: accessLevel
+  id: Surgery
+  name: id-card-access-level-surgery

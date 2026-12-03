@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: weekly salaries. Read by KestrelBankSystem (only the "Default" one).
+#
+# How pay works:
+# - Pay weeks run Monday 00:00 UTC to the next Monday, in real life.
+# - A shift "qualifies" if the character spends qualifyingShiftMinutes alive in their body in one
+#   round, and wasn't an antagonist that round.
+# - The first qualifying shift of the week pays that job's salary at round end. A later shift that
+#   week in a better-paid job tops it up to that job's salary. So each week pays the best job worked
+#   once, however many hours were played.
+# - Weeks a character didn't play aren't back-paid.
+# - A negative balance (unpaid fines) is paid off by salary first, automatically.
+# Jobs not listed get defaultSalary. Change the numbers freely; they take effect next round end.
+
+- type: kestrelPayScale
+  id: Default
+  openingBalance: 500
+  qualifyingShiftMinutes: 1
+  defaultSalary: 800
+  salaries:
+    # Command
+    Captain: 22000
+    HeadOfPersonnel: 14500
+    HeadOfSecurity: 14500
+    ChiefEngineer: 14500
+    ChiefMedicalOfficer: 14500
+    ResearchDirector: 14500
+    Quartermaster: 14000
+    NanotrasenRepresentative: 14500
+    BlueshieldOfficer: 13500
+    IAA: 13500
+    # Security
+    Warden: 3500
+    Detective: 3000
+    SecurityOfficer: 2800
+    Brigmedic: 2800
+    SecurityCadet: 1500
+    Lawyer: 2500
+    # Medical
+    MedicalDoctor: 3000
+    Chemist: 2800
+    Virologist: 2800
+    Paramedic: 2600
+    Psychologist: 2400
+    MedicalIntern: 1500
+    # Science
+    Scientist: 2800
+    Roboticist: 2800
+    ResearchAssistant: 1500
+    # Engineering
+    StationEngineer: 2800
+    AtmosphericTechnician: 2800
+    TechnicalAssistant: 1500
+    # Cargo
+    SalvageSpecialist: 2400
+    CargoTechnician: 2000
+    # Service
+    Bartender: 1800
+    Chef: 1800
+    Botanist: 1800
+    Janitor: 1600
+    Librarian: 1500
+    Chaplain: 1500
+    Reporter: 1500
+    ServiceWorker: 1500
+    Musician: 1200
+    Clown: 1200
+    Mime: 1200
+    Passenger: 800

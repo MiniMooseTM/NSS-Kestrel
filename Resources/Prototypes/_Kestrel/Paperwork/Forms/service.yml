@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Service forms for the document printer. Texts originally from Starlight
+# (https://github.com/ss14Starlight/space-station-14).
+#
+# One form = one entry. To add a form, copy an entry and change it:
+#   id:         unique name (no spaces)
+#   code:       short reference shown in the list, e.g. SRV-07
+#   name:       the title
+#   department: which filter it appears under (any text; a new department appears automatically)
+#   info:       when to use it (the "?" button)
+#   text: |     the paper text, indented 4 spaces under "text:". Spacing is kept exactly.
+#               [form] [signature] [check] [datetime] all work.
+# Optional:
+#   emagged: true     only listed on an emagged printer
+#   paper: Paper      print on plain paper instead of the NT-CC paper
+
+- type: kestrelForm
+  id: ArtPermit
+  code: SRV-01
+  name: "Art Permit"
+  department: Service
+  info: "Permits artwork, murals or decoration in an area."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                           [bold]ART PERMIT[/bold]
+     ────────────────────────────────────────
+     Date And Time:[color=#0000ff] [form] [/color]
+     Document Compiler:[color=#0000ff] [form] [/color]
+
+     I, [bolditalic][color=#0000ff] [signature] [/color][/bolditalic], hereby approve the creation of the following work of art in the location given below.
+
+     Subject of the artpiece:[color=#0000ff] [form] [/color]
+     Location of the artpiece:[color=#0000ff] [form] [/color] [italic][color=#a9a9a9]
+
+     Art permits require a stamp from the Head of Personnel, the NanoTrasen Representative, or the Captain. If an artwork is located inside of a department or at its lobby the stamp of the relevant head of staff is required as well.
+
+     Any artwork that requires significant modification to the station's structure may also require the stamp of the Chief Engineer.[/color][/italic]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]

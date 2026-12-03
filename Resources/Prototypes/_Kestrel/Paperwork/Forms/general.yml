@@ -1,0 +1,232 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: General forms for the document printer. Texts originally from Starlight
+# (https://github.com/ss14Starlight/space-station-14).
+#
+# One form = one entry. To add a form, copy an entry and change it:
+#   id:         unique name (no spaces)
+#   code:       short reference shown in the list, e.g. GEN-07
+#   name:       the title
+#   department: which filter it appears under (any text; a new department appears automatically)
+#   info:       when to use it (the "?" button)
+#   text: |     the paper text, indented 4 spaces under "text:". Spacing is kept exactly.
+#               [form] [signature] [check] [datetime] all work.
+# Optional:
+#   emagged: true     only listed on an emagged printer
+#   paper: Paper      print on plain paper instead of the NT-CC paper
+
+- type: kestrelForm
+  id: IssueResolutionReport
+  code: GEN-01
+  name: "Issue Resolution Report"
+  department: General
+  info: "Records how a reported problem or rule violation was fixed."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀            [bold]ISSUE RESOLUTION REPORT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Issue(s) identified by: [form]
+     Employee position: [form]
+
+     Presented issue(s): [form]
+
+     Measures taken to resolve issue(s): [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: WorkReport
+  code: GEN-02
+  name: "Work Report"
+  department: General
+  info: "Reports an employee's work and performance during the shift."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ─────────────────────────────────────────
+    ⠀⠀                 [bold]WORK REPORT[/bold]
+     ─────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], have completed the following work: [form]
+
+     I hereby request that the result be accepted by the Head of the [form] Department.
+
+     ─────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: DisposalReport
+  code: GEN-03
+  name: "Disposal Report"
+  department: General
+  info: "Records the disposal or destruction of items or materials."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ─────────────────────────────────────────
+    ⠀⠀                                [bold]DISPOSAL REPORT[/bold]
+     ─────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     The objects at [form] have been disposed of. During the disposal process, the following valuable items and/or materials were sent to the departments indicated below.
+
+     List of items/materials found:
+
+     • [form] - Given to [form] Department
+     • [form] - Given to [form] Department
+     • [form] - Given to [form] Department
+     • [form] - Given to [form] Department
+     • [form] - Given to [form] Department
+     ─────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: NoticeOfResignation
+  code: GEN-04
+  name: "Notice of Resignation"
+  department: General
+  info: "An employee resigns from their position."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                          [bold]NOTICE OF RESIGNATION[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], hereby resign my position because of [form].
+
+    ⠀[check] I accept to pay the penalty established by the terms of termination of my contract at the end of the shift.
+
+    ⠀[check] I will surrender my departmental work gear and equipment.
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: AccessRequest
+  code: GEN-05
+  name: "Access Request"
+  department: General
+  info: "Asks for extra access to be added to an ID card."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                       [bold]ACCESS REQUEST[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], request the following access be added to my ID card:
+     • [form]
+     • [form]
+     • [form]
+     • [form]
+     • [form]
+     • [form]
+
+     Reason for gaining elevated access: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: EquipmentRequest
+  code: GEN-06
+  name: "Equipment Request"
+  department: General
+  info: "Asks for equipment to be issued."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                    [bold]EQUIPMENT REQUEST[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], request the following equipment be issued to me:
+
+     • [form]
+     • [form]
+
+     Reason: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: RequestForPromotion
+  code: GEN-07
+  name: "Request for Promotion"
+  department: General
+  info: "An employee asks to be promoted."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                         [bold]REQUEST FOR PROMOTION[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], assert that the following employee has obtained the necessary qualifications and experience to be promoted.
+
+     Employee to be promoted: [form]
+
+     Requested position: [form]
+
+     Supervisor(s): [form]
+
+     Reason for promotion: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: DepartmentalComplaint
+  code: GEN-08
+  name: "Departmental Complaint"
+  department: General
+  info: "A complaint about a department or its staff breaking the rules."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+     ⠀⠀[bold]DEPARTMENTAL COMPLAINT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], believe that major misconduct, constituting either breach of SOP or Corporate Law, has occurred, or is ongoing, as described below.
+
+     Department(s) involved: [form]
+
+     Violations committed:
+
+    ⠀• [form]
+    ⠀• [form]
+    ⠀• [form]
+
+     I request an internal review of the department(s) in question.
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]

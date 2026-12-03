@@ -63,7 +63,7 @@
       - id: ClothingHeadHatPirate
       - id: ClothingMaskSterile
       - id: ClothingMultipleHeadphones
-      - id: ClothingNeckTieRed
+      - id: KestrelAccessoryTieRed # Kestrel - was ClothingNeckTieRed
       - id: ClothingOuterCoatGentle
       - !type:AllSelector
         children:

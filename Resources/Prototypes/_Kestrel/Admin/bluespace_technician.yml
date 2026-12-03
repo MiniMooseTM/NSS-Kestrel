@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Aurora-style admin "Bluespace Technician". Spawned by the bstech command
+# or the admin verb on yourself; see KestrelBluespaceTechSystem.cs.
+
+- type: entity
+  parent: MobHuman
+  id: KestrelMobBluespaceTechnician
+  name: Bluespace Technician
+  suffix: Admin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: Loadout
+    prototypes: [ KestrelBluespaceTechGear ]
+
+- type: startingGear
+  id: KestrelBluespaceTechGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    back: ClothingBackpack
+    shoes: ClothingShoesBootsMagAdv
+    gloves: ClothingHandsGlovesColorYellow
+    eyes: ClothingEyesGlassesMeson
+    ears: ClothingHeadsetAltCentCom
+    belt: ClothingBeltUtilityFilled
+    id: KestrelBluespaceTechIDCard
+
+# The universal admin ID, plus Kestrel's IAA access (which isn't in any access group).
+# The whole Access list is repeated because child prototypes replace lists, they don't add to them.
+- type: entity
+  parent: UniversalIDCard
+  id: KestrelBluespaceTechIDCard
+  name: bluespace technician ID card
+  suffix: Admin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Access
+    groups:
+    - AllAccess
+    - Silicon
+    tags:
+    - CentralCommand
+    - NuclearOperative
+    - SyndicateAgent
+    - Wizard
+    - Xenoborg
+    - NanotrasenRepresentative
+    - BlueshieldOfficer
+    - IAA
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionKestrelBluespaceDepart
+  name: Depart
+  description: Bluespace out of the station and return to admin ghost. The body and its gear are deleted.
+  components:
+  - type: Action
+    icon: Interface/VerbIcons/delete_transparent.svg.192dpi.png
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:KestrelBluespaceDepartEvent

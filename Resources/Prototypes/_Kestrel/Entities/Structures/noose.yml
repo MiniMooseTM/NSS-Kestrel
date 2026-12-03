@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: port of Aurorastation's noose (code/modules/power/cable.dm). Logic in Content.*/_Kestrel/Noose/.
+# Made with the "Make noose" verb on a held cable coil while standing on a chair, bed, table or toilet.
+# The settings here also drive that verb.
+# Kestrel rule (not Aurora): you can only be tied in while standing on a support. You hang once it's
+# kicked away or removed; putting one back stops it.
+
+- type: entity
+  id: KestrelNoose
+  parent: BaseStructure
+  name: noose
+  description: A morbid apparatus.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Kestrel/Structures/noose.rsi
+    noRot: true
+    # Below mobs, so the rope and back of the loop sit behind whoever stands here. While someone is tied in,
+    # the client hides this front strand and draws it on top of their sprite instead (like Aurora's MOB_LAYER + 0.1).
+    drawdepth: BelowMobs
+    offset: "0,0.5" # Aurora draws it 16px up so it hangs from the ceiling
+    layers:
+    - state: noose
+    - state: noose_overlay
+      map: [ "kestrel-noose-front" ]
+  - type: InteractionOutline
+  - type: Fixtures # Kestrel: doesn't block movement
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+  - type: Strap
+    position: Stand
+    buckleOffset: "0,0.25" # Aurora raises them 8px
+    whitelist:
+      components:
+      - HumanoidAppearance
+  - type: KestrelNoose
+    color: "#C8A26E" # rope tan for mapped/spawned nooses; built ones take the cable's colour
+    cableColors:
+      Cable: "#3C9434"   # LV, green
+      CableMV: "#FFEA05" # MV, yellow
+      CableHV: "#CB761A" # HV, orange
+    cableCost: 25
+    buildTime: 25
+    tieSelfTime: 5
+    tieOtherTime: 20 # Aurora's time to noose someone else; always used, even on cuffed or crit targets
+    supportWhitelist:
+      components:
+      - Strap     # chairs, stools, beds, toilets
+      - Climbable # tables
+    damage:
+      types:
+        Asphyxiation: 5
+    fallDamage:
+      types:
+        Blunt: 10
+    noosedSound:
+      path: /Audio/_Kestrel/Effects/noosed.ogg
+    idleSound:
+      path: /Audio/_Kestrel/Effects/noose_idle.ogg
+      params:
+        volume: -3
+    buildSound:
+      path: /Audio/_Kestrel/Effects/noose_idle.ogg
+      params:
+        volume: -3
+    kickSound:
+      path: /Audio/Items/genhit.ogg
+    cutSound:
+      path: /Audio/Items/wirecutter.ogg
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

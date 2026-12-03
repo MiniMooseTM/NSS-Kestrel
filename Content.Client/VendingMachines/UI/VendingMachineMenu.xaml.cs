@@ -34,6 +34,11 @@ namespace Content.Client.VendingMachines.UI
 
         public event Action<GUIBoundKeyEventArgs, ListData>? OnItemSelected;
 
+        /// <summary>
+        /// Kestrel: set by the BUI on priced machines; gives the price text for an item id.
+        /// </summary>
+        public Func<string, string>? KestrelPriceText;
+
         public VendingMachineMenu()
         {
             MinSize = SetSize = new Vector2(250, 150);
@@ -137,6 +142,8 @@ namespace Content.Client.VendingMachines.UI
 
                 var itemName = Identity.Name(dummy, _entityManager);
                 var itemText = $"{itemName} [{entry.Amount}]";
+                if (KestrelPriceText != null) // Kestrel
+                    itemText += $" {KestrelPriceText(entry.ID.ToString())}";
                 _amounts[entry.ID] = entry.Amount;
 
                 if (itemText.Length > longestEntry.Length)
@@ -170,17 +177,20 @@ namespace Content.Client.VendingMachines.UI
                     continue;
                 var amount = entry.Amount;
                 // Could be better? Problem is all inventory entries get squashed.
-                var text = GetItemText(dummy, amount);
+                var text = GetItemText(proto, dummy, amount); // Kestrel: passes the id for the price
 
                 button.Item.SetText(text);
                 button.Button.Disabled = !enabled || amount == 0;
             }
         }
 
-        private string GetItemText(EntityUid dummy, uint amount)
+        private string GetItemText(EntProtoId proto, EntityUid dummy, uint amount) // Kestrel: proto
         {
             var itemName = Identity.Name(dummy, _entityManager);
-            return $"{itemName} [{amount}]";
+            var text = $"{itemName} [{amount}]";
+            if (KestrelPriceText != null) // Kestrel
+                text += $" {KestrelPriceText(proto.Id)}";
+            return text;
         }
 
         private void SetSizeAfterUpdate(int longestEntryLength, int contentCount)

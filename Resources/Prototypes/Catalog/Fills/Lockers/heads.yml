@@ -132,7 +132,7 @@
     - id: ClothingBackpackIan
       prob: 0.5
     - id: ClothingHeadsetAltCommand # Goobstation
-    - id: ClothingNeckGoldmedal
+    - id: KestrelAccessoryMedalGold # Kestrel - was ClothingNeckGoldmedal
     - id: DoorRemoteService
     - id: HoPIDCard
     - id: ComputerFundingAllocationFlatpack # Goobstation

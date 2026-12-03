@@ -26,6 +26,7 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
         _window = this.CreateWindow<PaperWindow>();
         _window.OnSaved += InputOnTextEntered;
         _window.OnSignatureRequested += OnSignatureRequested; // Starlight-edit
+        _window.OnDateTimeRequested += OnDateTimeRequested; // Kestrel: [datetime]
 
         if (EntMan.TryGetComponent<PaperComponent>(Owner, out var paper))
         {
@@ -56,4 +57,5 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
 
     // Starlight
     private void OnSignatureRequested(int signatureIndex) => SendMessage(new PaperSignatureRequestMessage(signatureIndex));
+    private void OnDateTimeRequested(int dateTimeIndex) => SendMessage(new PaperDateTimeRequestMessage(dateTimeIndex)); // Kestrel: [datetime]
 }

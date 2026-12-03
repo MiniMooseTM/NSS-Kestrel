@@ -24,6 +24,8 @@
   # Goobstation edit end
   - type: Sprite
     state: icon
+  - type: KestrelAccessoryHolder # Kestrel - uniform accessories
+    allowedCategories: [ Tie, Medal, Armband, Badge, Holster, Webbing ] # Kestrel
   - type: Clothing
     slots: [innerclothing]
     equipSound:

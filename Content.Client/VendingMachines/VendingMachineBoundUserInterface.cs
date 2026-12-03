@@ -2,10 +2,12 @@
 
 using Content.Client.UserInterface.Controls;
 using Content.Client.VendingMachines.UI;
+using Content.Shared._Kestrel.Vending; // Kestrel
 using Content.Shared.VendingMachines;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 using System.Linq;
+using Robust.Shared.Prototypes; // Kestrel
 
 namespace Content.Client.VendingMachines
 {
@@ -28,6 +30,19 @@ namespace Content.Client.VendingMachines
             _menu = this.CreateWindowCenteredLeft<VendingMachineMenu>();
             _menu.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
             _menu.OnItemSelected += OnItemSelected;
+
+            // Kestrel: show prices on priced machines.
+            if (EntMan.TryGetComponent(Owner, out KestrelVendPricedComponent? priced))
+            {
+                var proto = IoCManager.Resolve<IPrototypeManager>();
+                _menu.KestrelPriceText = id =>
+                {
+                    var price = KestrelVendPricing.GetPrice(proto, priced, id);
+                    return price > 0 ? Loc.GetString("kestrel-vend-price", ("price", price)) : Loc.GetString("kestrel-vend-free");
+                };
+            }
+            // End Kestrel
+
             Refresh();
         }
 
@@ -66,7 +81,12 @@ namespace Content.Client.VendingMachines
             if (selectedItem == null)
                 return;
 
-            SendPredictedMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
+            // Kestrel: priced machines aren't predicted, because only the server knows whether the
+            // buyer can pay. Predicting would show the item vending and then take it back.
+            if (EntMan.HasComponent<KestrelVendPricedComponent>(Owner))
+                SendMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
+            else
+                SendPredictedMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
         }
 
         protected override void Dispose(bool disposing)

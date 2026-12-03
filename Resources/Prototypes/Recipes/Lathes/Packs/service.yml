@@ -69,3 +69,4 @@
   - JukeboxCircuitBoard
   - DawInstrumentMachineCircuitboard
   - SheetifierMachineCircuitboard # Goobstation - Moved from ScienceBoards
+  - KestrelPrinterDocMachineCircuitboard # Kestrel: document printer

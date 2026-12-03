@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Kestrel: status display console. Tabs: Displays, Announcement, EBS. -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+            xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+            Title="{Loc 'kestrel-status-console-title'}"
+            SetSize="460 380"
+            MinSize="460 380">
+    <TabContainer Name="Tabs" VerticalExpand="True">
+        <!-- Displays: alert level, a message, or an icon on every status display -->
+        <BoxContainer Name="DisplaysTab" Orientation="Vertical" SeparationOverride="8" Margin="4">
+            <Label Name="CurrentLabel" />
+            <Button Name="AlertButton" Text="{Loc 'kestrel-status-console-show-alert'}" />
+
+            <Label Text="{Loc 'kestrel-status-console-message-label'}" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <LineEdit Name="TextEdit" HorizontalExpand="True" PlaceHolder="{Loc 'kestrel-status-console-message-placeholder'}" />
+                <Button Name="TextButton" Text="{Loc 'kestrel-status-console-show-message'}" />
+            </BoxContainer>
+            <Label Name="MessageHint" FontColorOverride="#808080" />
+
+            <Label Text="{Loc 'kestrel-status-console-icon-label'}" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <OptionButton Name="IconPicker" HorizontalExpand="True" />
+                <Button Name="IconButton" Text="{Loc 'kestrel-status-console-show-icon'}" />
+            </BoxContainer>
+        </BoxContainer>
+
+        <!-- Announcement: station-wide, like the communications console -->
+        <BoxContainer Name="AnnounceTab" Orientation="Vertical" SeparationOverride="8" Margin="4">
+            <Label Text="{Loc 'kestrel-status-console-announce-label'}" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <LineEdit Name="AnnounceEdit" HorizontalExpand="True" PlaceHolder="{Loc 'kestrel-status-console-announce-placeholder'}" />
+                <Button Name="AnnounceButton" Text="{Loc 'kestrel-status-console-announce-button'}" />
+            </BoxContainer>
+            <Label Text="{Loc 'kestrel-status-console-announce-hint'}" FontColorOverride="#808080" />
+        </BoxContainer>
+
+        <!-- EBS: Emergency Broadcast System, messages off-station and their replies -->
+        <BoxContainer Name="EbsTab" Orientation="Vertical" SeparationOverride="8" Margin="4">
+            <Label Text="{Loc 'kestrel-status-console-ebs-hint'}" FontColorOverride="#808080" />
+            <ScrollContainer Name="EbsScroll" VerticalExpand="True" HScrollEnabled="False" MinHeight="160">
+                <BoxContainer Name="EbsLog" Orientation="Vertical" SeparationOverride="4" />
+            </ScrollContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <LineEdit Name="EbsEdit" HorizontalExpand="True" PlaceHolder="{Loc 'kestrel-status-console-ebs-placeholder'}" />
+                <Button Name="EbsButton" Text="{Loc 'kestrel-status-console-ebs-send'}" />
+            </BoxContainer>
+        </BoxContainer>
+    </TabContainer>
+</controls:FancyWindow>

@@ -29,7 +29,7 @@
         - id: WeaponSniperHristov
         - id: MagazineAntiMateriel # Goobstation
         - id: MagazineBoxAntiMateriel
-        - id: ClothingNeckTieRed
+        - id: KestrelAccessoryTieRed # Kestrel - was ClothingNeckTieRed
         - id: ClothingHandsGlovesLatex
         - id: ClothingUniformJumpsuitLawyerBlack
         - id: BarberScissors

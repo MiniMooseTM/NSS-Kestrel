@@ -300,7 +300,7 @@
     jumpsuit: ClothingUniformJumpsuitDetective
     shoes: ClothingShoesBootsCombatFilled
     head: ClothingHeadHatFedoraBrown
-    neck: ClothingNeckTieDet
+    # neck: ClothingNeckTieDet # Kestrel - now an accessory, spawned in the backpack below
     id: VisitorPDA
     belt: ClothingBeltHolsterFilled
     back: ClothingBackpackSecurity
@@ -310,6 +310,9 @@
     outerClothing: ClothingOuterCoatDetectiveLoadout
     pocket1: ForensicScanner
     pocket2: ForensicPad
+  storage: # Kestrel
+    back:
+    - KestrelAccessoryTieDet
   inhand:
   - FlashlightSeclite
 
@@ -319,7 +322,7 @@
     jumpsuit: ClothingUniformJumpsuitDetectiveGrey
     shoes: ClothingShoesBootsCombatFilled
     head: ClothingHeadHatFedoraGrey
-    neck: ClothingNeckTieDet
+    # neck: ClothingNeckTieDet # Kestrel - now an accessory, spawned in the backpack below
     id: VisitorPDA
     belt: ClothingBeltHolsterFilled
     back: ClothingBackpackSatchelSecurity
@@ -329,6 +332,9 @@
     outerClothing: ClothingOuterVestDetective
     pocket1: ForensicScanner
     pocket2: ForensicPad
+  storage: # Kestrel
+    back:
+    - KestrelAccessoryTieDet
   inhand:
   - FlashlightSeclite
 
@@ -719,7 +725,7 @@
     jumpsuit: ClothingUniformJumpsuitPsychologist
     shoes: ClothingShoesLeather
     head: ClothingHeadHatMagician
-    neck: ClothingNeckTieRed
+    # neck: ClothingNeckTieRed # Kestrel - now an accessory, spawned in the backpack below
     id: VisitorPDA
     belt: ClothingBeltMedicalFilled
     back: ClothingBackpackSatchelLeather
@@ -727,6 +733,9 @@
     eyes: ClothingEyesHudMedical
     pocket1: WhoopieCushion
     pocket2: PillSpaceDrugs
+  storage: # Kestrel
+    back:
+    - KestrelAccessoryTieRed
   inhand:
   - CigarCase
   - Lighter
@@ -897,12 +906,15 @@
   equipment:
     jumpsuit: ClothingUniformJumpsuitCasualPurple
     shoes: ClothingShoesColorBlack
-    neck: ClothingNeckTieSci
+    # neck: ClothingNeckTieSci # Kestrel - now an accessory, spawned in the backpack below
     id: VisitorPDA
     belt: ClothingBeltMedicalFilled
     back: ClothingBackpackSatchelScience
     ears: ClothingHeadsetScience
     eyes: ClothingEyesGlasses
+  storage: # Kestrel
+    back:
+    - KestrelAccessoryTieSci
   inhand:
   - DrinkHotCoffee
 
@@ -926,12 +938,15 @@
     jumpsuit: ClothingUniformJumpsuitScientist
     shoes: ClothingShoesBootsWinterSci
     head: ClothingHeadHatPurplesoft
-    neck: ClothingNeckTieSci
+    # neck: ClothingNeckTieSci # Kestrel - now an accessory, spawned in the backpack below
     id: VisitorPDA
     belt: ClothingBeltMedicalFilled
     back: ClothingBackpackSatchelScience
     ears: ClothingHeadsetScience
     eyes: ClothingEyesGlasses
+  storage: # Kestrel
+    back:
+    - KestrelAccessoryTieSci
   inhand:
   - AnomalyScanner
 
@@ -958,7 +973,7 @@
     jumpsuit: ClothingUniformJumpsuitBartenderPurple
     shoes: ClothingShoesColorBlack
     head: ClothingHeadHatBowlerHat
-    neck: ClothingNeckTieSci
+    # neck: ClothingNeckTieSci # Kestrel - now an accessory, spawned in the backpack below
     id: VisitorPDA
     back: ClothingBackpackSatchel
     ears: ClothingHeadsetService
@@ -966,6 +981,9 @@
     outerClothing: ClothingOuterWinterBar
     pocket1: WeaponShotgunSawn
     pocket2: DrinkTequilaBottleFull
+  storage: # Kestrel
+    back:
+    - KestrelAccessoryTieSci
 
 - type: startingGear
   id: VisitorBotanist

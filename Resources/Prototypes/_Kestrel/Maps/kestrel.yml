@@ -13,7 +13,7 @@
 - type: gameMap
   id: Kestrel
   mapName: 'NSS Kestrel'
-  mapPath: /Maps/_Kestrel/kestrel_wip.yml
+  mapPath: /Maps/_Kestrel/kestrel_actual.yml
   minPlayers: 0
   maxPlayers: 80
   stations:

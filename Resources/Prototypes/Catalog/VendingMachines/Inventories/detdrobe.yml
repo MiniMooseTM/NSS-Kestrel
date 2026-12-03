@@ -12,7 +12,7 @@
     ClothingUniformJumpsuitDetectiveGrey: 2
     ClothingUniformJumpskirtDetectiveGrey: 2
     ClothingOuterVestDetective: 2
-    ClothingNeckTieDet: 2
+    KestrelAccessoryTieDet: 2 # Kestrel - was ClothingNeckTieDet
     ClothingHeadHatFedoraGrey: 2
     ClothingHandsGlovesColorBlack: 2
     ClothingHandsGlovesLatex: 2

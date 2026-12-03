@@ -1,0 +1,529 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Command forms for the document printer. Texts originally from Starlight
+# (https://github.com/ss14Starlight/space-station-14).
+#
+# One form = one entry. To add a form, copy an entry and change it:
+#   id:         unique name (no spaces)
+#   code:       short reference shown in the list, e.g. CMD-07
+#   name:       the title
+#   department: which filter it appears under (any text; a new department appears automatically)
+#   info:       when to use it (the "?" button)
+#   text: |     the paper text, indented 4 spaces under "text:". Spacing is kept exactly.
+#               [form] [signature] [check] [datetime] all work.
+# Optional:
+#   emagged: true     only listed on an emagged printer
+#   paper: Paper      print on plain paper instead of the NT-CC paper
+
+- type: kestrelForm
+  id: StationSituationReport
+  code: CMD-01
+  name: "Station Situation Report"
+  department: Command
+  info: "Summarises the station's current state for Central Command."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                            [bold]SITUATION REPORT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Purpose: [form]
+
+     Threat Level Code: [form]
+
+     Reason for establishing the code: [form]
+
+     Active threats: [form]
+
+     Crew casualties: [form]
+
+     Current situation: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: DepartmentalReview
+  code: CMD-02
+  name: "Departmental Review"
+  department: Command
+  info: "A head of department's review of their department's condition and staff."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                           [bold]DEPARTMENTAL REVIEW[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Number of employees in the department: [form]
+
+     Number of trainees: [form]
+
+     Inactive employees in the department:
+     ⠀• (Name, position, reason)
+     ⠀• [form]
+      • [form]
+
+     Degree of target readiness: [form]
+
+     General condition of the department: [form]
+
+     ─────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: VoteRecord
+  code: CMD-03
+  name: "Vote Record"
+  department: Command
+  info: "Records a vote or decision taken at a command staff meeting."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ─────────────────────────────────────────
+    ⠀⠀                     [bold]VOTE RECORD[/bold]
+     ─────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     The question put to the committee: [form]
+
+     Additional context: [form]
+
+     Number of votes [italic]in favor[/italic]: [form]
+     Those voting [italic]in favor[/italic]:
+     • [signature]
+     • [signature]
+     • [signature]
+     • [signature]
+     • [signature]
+     • [signature]
+     Number of votes [italic]against[/italic]: [form]
+     Those voting [italic]against[/italic]:
+     • [signature]
+     • [signature]
+     • [signature]
+     • [signature]
+     • [signature]
+     • [signature]
+     Number of [italic]abstentions[/italic] from voting: [form]
+     Those voting to [italic]abstain[italic]:
+     • [signature]
+     • [signature]
+     • [signature]
+     • [signature]
+     • [signature]
+     • [signature]
+     Resolution of the meeting: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: InterimCommandAppointment
+  code: CMD-04
+  name: "Interim Command Appointment"
+  department: Command
+  info: "Appoints someone as acting head of a department."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀          [bold]INTERIM COMMAND APPOINTMENT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], request approval of my appointment to the position of Acting [form]. Upon assuming the position, I agree to follow Standard Operating Procedures and, until the arrival of a replacement from Central Command, shall ensure the order and management of my Department, and the safety of the equipment and tools of my office, including those tools and pieces of equipment that are irreplaceable or essential to the Department's work, or whose misuse might have serious consequences for station safety or security.
+
+     Upon arrival of the [form] from Central Command, I shall surrender the privileges and equipment afforded to me in the course of these duties, including access rights.
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: EmploymentContract
+  code: CMD-05
+  name: "Employment Contract"
+  department: Command
+  info: "Hires a new employee or confirms their position."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                           [bold]EMPLOYMENT CONTRACT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], formally request to be appointed as an employee of the following department, in the position indicated below, for the remainder of the shift, or until resignation.
+
+     Name of department: [form]
+
+     Name of position: [form]
+
+    ⠀[check] I assert that I am qualified to hold the position which I am seeking, and acknowledge that my contract will be terminated if this is found not to be the case.
+
+    ⠀[check] I will surrender any current department work gear and equipment upon transfer.
+
+    ⠀[check] I agree to follow all applicable Standard Operating Procedures, and accept that my contract may be terminated if I fail to uphold them.
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: EvacuationShuttleRequest
+  code: CMD-06
+  name: "Evacuation Shuttle Request"
+  department: Command
+  info: "Requests that the evacuation shuttle be called."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                    [bold]EVACUATION SHUTTLE REQUEST[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     To Central Command,
+
+     I, [signature], write to request that you dispatch an evacuation shuttle to the station, without delay, and authorize evacuation of the station via said shuttle.
+
+     Reason for evacuation request: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: RequestToCallCentCommMembers
+  code: CMD-07
+  name: "Request to Call CentComm Members"
+  department: Command
+  info: "Asks Central Command to send its officials to the station."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀              [bold]REQUEST TO CALL CENTCOMM MEMBERS[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], request to be considered for a call with CentComm administrative officers.
+
+     Reason for the call: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: RequestToEstablishThreatLevel
+  code: CMD-08
+  name: "Request to Establish Threat Level"
+  department: Command
+  info: "Asks for the station's alert level to be changed."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀             [bold]REQUEST TO ESTABLISH THREAT LEVEL[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], request that follow threat level be established: [form]
+
+     Reason for request: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: SalaryChangeRequest
+  code: CMD-09
+  name: "Salary Change Request"
+  department: Command
+  info: "Asks for an employee's pay to be raised or lowered."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                         [bold]SALARY CHANGE REQUEST[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], hereby a salary increase/decrease of [form] (amount or percentage).
+
+     Employee receiving salary change: [form]
+
+     Employee's job title: [form]
+
+     Reason for salary change: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: NonListedEmploymentContract
+  code: CMD-10
+  name: "Non-Listed Employment Contract"
+  department: Command
+  info: "Hires someone for a role that isn't on the job list."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀             [bold]NON-LISTED EMPLOYMENT CONTRACT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Name of applicant: [signature]
+
+     New job title: [form]
+
+     New supervisor: [form]
+
+     Applicable duties under SOP: [form]
+
+     Access provided to the employee: [form]
+
+     Reason for employment: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: EmergencyResponseTeamERTRequest
+  code: CMD-11
+  name: "Emergency Response Team (ERT) Request"
+  department: Command
+  info: "Asks Central Command to send an Emergency Response Team."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀           [bold]EMERGENCY RESPONSE TEAM REQUEST[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], request an ERT team to be sent to the station to assist with an ongoing problem that exceeds the station's current resources to resolve.
+
+     Threat(s) to the station:
+     ⠀• [form]
+      • [form]
+
+     Type of ERT requested: [form]
+     (Security / Engineering / Janitorial / Medical / ...)
+
+     Fatalities (approximate number): [form]
+     Other casualties (approximate number): [form]
+
+    ⠀ [italic]Abuse of this form may lead to immediate dismissal of the person(s) involved in this request.[/italic]
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: DismissalOrder
+  code: CMD-12
+  name: "Dismissal Order"
+  department: Command
+  info: "Dismisses an employee from their position."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                               [bold]DISMISSAL ORDER[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], order that the following employee be removed from their current position.
+
+     Employee name: [form]
+
+    ⠀Employee position: [form]
+
+     Reason for dismissal: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: AccessRevocationOrder
+  code: CMD-13
+  name: "Access Revocation Order"
+  department: Command
+  info: "Orders access to be removed from an ID card."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                       [bold]ACCESS REVOCATION ORDER[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], hereby order that certain access rights be removed from the ID card of an employee, as specified below.
+
+     Employee: [form]
+
+    ⠀Position: [form]
+
+     Access rights to be removed: [form]
+
+     Further remarks: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: RecognitionOfMerit
+  code: CMD-14
+  name: "Recognition of Merit"
+  department: Command
+  info: "Formally recognises a crew member's good work."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                       [bold]RECOGNITION OF MERIT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+
+     Dear [form],
+
+     In the course of your duties to the station, you have proven yourself to be an exemplar to the crew through your record of distinguished conduct. It is therefore my pleasure to grant you the following special commendation.
+
+     Services Performed: [form]
+
+     Medal or Citation: [form]
+
+     May your devotion to the station continue to light the way for your fellow crewmembers.
+
+     Sincerely,
+
+    ⠀[signature]
+
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: DeclarationOfSentience
+  code: CMD-15
+  name: "Declaration of Sentience"
+  department: Command
+  info: "Formally recognises a creature as sentient."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+                                 ⠀[bold]DECLARATION OF SENTIENCE[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], in the course of testing the entity described below, have detected signs of intelligence and rationality. It has exhibited an ability to think and learn, and a capacity to comprehend morality.
+
+     Based on the principles of equality of rights of all reasonable beings established by the OPRA, I hereby move to declare it as sentient.
+
+     Appearance of the being: [form]
+
+     The established full name of the creature: [form]
+
+     The creature is henceforth to be accepted as an Assistant.
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: EnemyOfCorporationDesignation
+  code: CMD-16
+  name: "Enemy of Corporation Designation"
+  department: Command
+  info: "Declares a person an enemy of NanoTrasen."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                    [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+     ⠀⠀             [bold]ENEMY OF CORPORATION DESIGNATION FORM[/bold]
+     ────────────────────────────────────────
+     Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Name of Enemy Combatant:  [form]
+     Organization of Origin: [form]
+
+     Individual is charged with the following (minimum of two) extreme, or above, crimes:
+     ⠀• [form]
+     ⠀• [form]
+
+     Additionally, the individual has tied themselves to the enemy organization with the following contraband or crime.
+     This contraband or crime must not be the same as the two extreme crimes mentioned above.
+     ⠀• [form]
+
+     Alternatively, individual has confessed their allegiance, whether verbally or in writing.
+     This was witnessed by at least two mindshielded crewmembers, whose signatures are below.
+     ⠀• [signature]
+     ⠀• [signature]
+
+     Authority ordering the Designation (Name + Position): [signature]
+
+    ⠀ [italic]This order can only be issued either the (Acting) Head of Security,[/italic]
+    ⠀ [italic]Captain, or Magistrate. It must be approved by at least 2[/italic]
+    ⠀ [italic]of these individuals, and they must provide their stamps.[/italic]
+    ⠀ [italic]The prisoner is to remain under watch in captivity until evacuation.[/italic]
+    ⠀ [italic]When completed, form must be faxed to CentComm with all haste.[/italic]
+    ⠀ [italic]If CentComm, or any of the above mentioned officials,[/italic]
+    ⠀ [italic]deny this motion, the prisoner must be reinstated as crew[/italic]
+    ⠀ [italic]and tried normally as per Corporate Law.[/italic]
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: CentCommCommunication
+  code: CMD-17
+  name: "CentComm Communication"
+  department: Command
+  info: "A general message to Central Command."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                    [bold]CENTCOMM COMMUNICATION[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Greetings CentComm,
+
+    ⠀[form]
+
+     Sincerely,
+        - [signature]
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]

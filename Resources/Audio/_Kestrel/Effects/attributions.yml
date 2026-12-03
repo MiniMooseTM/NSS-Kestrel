@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- files: ["noosed.ogg", "noose_idle.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Aurorastation (sound/effects/noosed.ogg, sound/effects/noose_idle.ogg)"
+  source: "https://github.com/Aurorastation/Aurora.3/tree/master/sound/effects"

@@ -132,6 +132,49 @@
   - type: Sprite
     state: ledge_deco_dark
 
+# ---------------------------------------------------------------- black (darker than "dark")
+
+- type: entity
+  parent: KestrelPlatformBase
+  id: KestrelPlatformBlack
+  name: black platform
+  components:
+  - type: Sprite
+    state: platform_black
+
+- type: entity
+  parent: KestrelPlatformBase
+  id: KestrelPlatformCutoutBlack
+  name: black platform cutout
+  components:
+  - type: Sprite
+    state: platform_cutout_black
+
+- type: entity
+  parent: KestrelPlatformDecoBase
+  id: KestrelPlatformDecoBlack
+  name: black platform corner
+  components:
+  - type: Sprite
+    state: platform_deco_black
+
+- type: entity
+  parent: KestrelPlatformBase
+  id: KestrelLedgeBlack
+  name: black ledge
+  description: A low raised ledge.
+  components:
+  - type: Sprite
+    state: ledge_black
+
+- type: entity
+  parent: KestrelPlatformDecoBase
+  id: KestrelLedgeDecoBlack
+  name: black ledge corner
+  components:
+  - type: Sprite
+    state: ledge_deco_black
+
 # ---------------------------------------------------------------- metal
 
 - type: entity

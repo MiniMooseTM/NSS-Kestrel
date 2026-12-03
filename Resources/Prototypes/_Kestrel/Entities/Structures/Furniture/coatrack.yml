@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: coat rack, ported from Aurorastation's /obj/structure/coatrack.
+# One hook for a coat, one for a hat. Click with clothing to hang it, click with an empty hand to take
+# the hat (then the coat), or right-click to pick which one.
+# What may hang where is decided by KestrelCoatRackSystem (Content.Shared/_Kestrel/CoatRack).
+# Mappers: to pre-hang clothing, set startingItem on a slot, e.g. ItemSlots > slots > coat > startingItem: ClothingOuterCoatLab
+
+- type: entity
+  parent: BaseStructure
+  id: KestrelCoatRack
+  name: coat rack
+  description: Rack that holds coats, or hats, if you're so inclined. Well, exactly one coat and one hat, at least.
+  components:
+  - type: Sprite
+    sprite: _Kestrel/Structures/Furniture/coatrack.rsi
+    noRot: true
+    layers:
+    - state: coatrack
+    # Generic pictures of "a coat" and "a hat". They show whatever is actually hanging.
+    - state: coat
+      map: ["enum.KestrelCoatRackVisualLayers.Coat"]
+      visible: false
+    - state: hat
+      map: ["enum.KestrelCoatRackVisualLayers.Hat"]
+      visible: false
+  - type: InteractionOutline
+  # Thin pole: a small round hitbox in the middle of the tile, like the mannequin's.
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - BulletImpassable
+  - type: Anchorable
+  # The two hooks. ItemSlots does the clicking, verbs and sounds; the slot names must match the hooks below.
+  # Order matters: an empty-hand click takes from the first full slot, so the hat comes off before the coat.
+  - type: ItemSlots
+    slots:
+      hat:
+        name: kestrel-coatrack-slot-hat
+        insertOnInteract: true
+        ejectOnInteract: true
+        swap: false # don't hand you somebody else's hat when you try to hang yours
+        whitelistFailPopup: kestrel-coatrack-cant-hang
+        insertSound:
+          collection: GenericDrop
+        ejectSound:
+          collection: GenericPickup
+        whitelist:
+          components:
+          - Clothing
+        blacklist:
+          components:
+          - PressureProtection # space and fire helmets
+      coat:
+        name: kestrel-coatrack-slot-coat
+        insertOnInteract: true
+        ejectOnInteract: true
+        swap: false
+        whitelistFailPopup: kestrel-coatrack-cant-hang
+        insertSound:
+          collection: GenericDrop
+        ejectSound:
+          collection: GenericPickup
+        whitelist:
+          components:
+          - Storage # coats and jackets have pockets; armor vests, robes and hoodies don't
+        blacklist:
+          components:
+          - PressureProtection # hardsuits, EVA, fire and bomb suits
+  # The Kestrel-only rules ItemSlots can't express in YAML: which body slot, and which families of items.
+  - type: KestrelCoatRack
+    hooks:
+      hat:
+        clothing: HEAD
+        visual: Hat
+        requireParents:
+        - ClothingHeadBase # real headwear only, not plushies, buckets or mice
+        rejectParents:
+        - ClothingHeadHelmetBase
+        - ClothingHeadHelmetArmoredBase
+        - ClothingHeadHelmetBaseFoldable
+        - ClothingHeadHardsuitBase
+        - ClothingHeadEVAHelmetBase
+        - ClothingHeadEnvirohelmBase
+        - ClothingHeadHatHardhatBase
+        - ClothingHeadHelmetFire
+        - ClothingHeadHatHoodBioGeneral
+        - WeldingMaskBase
+      coat:
+        clothing: OUTERCLOTHING
+        visual: Coat
+        requireParents:
+        - ClothingOuterBase
+        rejectParents:
+        - ClothingOuterHardsuitBase
+        - ClothingOuterEVASuitBase
+        - ClothingOuterVestWeb
+        - ClothingOuterArmorHoSVestWeb
+        - ClothingOuterVestHazard
+  # Shows the coat/hat layers while those hooks hold something (KestrelCoatRackSystem sets these).
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.KestrelCoatRackVisuals.Coat:
+        enum.KestrelCoatRackVisualLayers.Coat:
+          True: { visible: true }
+          False: { visible: false }
+      enum.KestrelCoatRackVisuals.Hat:
+        enum.KestrelCoatRackVisualLayers.Hat:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Construction
+    graph: KestrelCoatRack
+    node: coatrack
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  # Flimsy, like Aurora's (OBJECT_HEALTH_VERY_LOW). Whatever was hanging falls on the floor.
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:EmptyAllContainersBehaviour
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Tag
+    tags:
+    - Structure
+    - Wooden

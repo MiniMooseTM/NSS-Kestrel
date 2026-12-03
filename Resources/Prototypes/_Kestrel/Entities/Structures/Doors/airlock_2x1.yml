@@ -91,6 +91,9 @@
   - type: Construction
     graph: AirlockGlass2x1
     node: airlock
+    # No "start" node in this graph, so turn deconstruction off. Left at the default ("start"),
+    # the server's deconstruct verb throws and the door's whole verb menu (Tricks included) breaks.
+    deconstructionTarget: null
   # The normal airlock breaks into its construction "assembly" first; this door has none,
   # so it just breaks apart.
   - type: Destructible

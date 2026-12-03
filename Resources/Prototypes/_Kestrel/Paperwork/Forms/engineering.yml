@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Engineering forms for the document printer. Texts originally from Starlight
+# (https://github.com/ss14Starlight/space-station-14).
+#
+# One form = one entry. To add a form, copy an entry and change it:
+#   id:         unique name (no spaces)
+#   code:       short reference shown in the list, e.g. ENG-07
+#   name:       the title
+#   department: which filter it appears under (any text; a new department appears automatically)
+#   info:       when to use it (the "?" button)
+#   text: |     the paper text, indented 4 spaces under "text:". Spacing is kept exactly.
+#               [form] [signature] [check] [datetime] all work.
+# Optional:
+#   emagged: true     only listed on an emagged printer
+#   paper: Paper      print on plain paper instead of the NT-CC paper
+
+- type: kestrelForm
+  id: MaintenanceReport
+  code: ENG-01
+  name: "Maintenance Report"
+  department: Engineering
+  info: "Reports damage, repairs and the condition of station equipment or areas."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                           [bold]MAINTENANCE REPORT[/bold]
+     ─────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     Irregularities were identified in the station's [form].
+
+     The problems were caused by: [form]
+
+     Damage to the station: [form]
+
+     Repairs performed: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: ConstructionRequest
+  code: ENG-02
+  name: "Construction Request"
+  department: Engineering
+  info: "Asks Engineering to carry out construction work."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                     [bold]CONSTRUCTION REQUEST[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature] formally request construction work at: [form]
+
+     Reason for request: [form]
+
+     List of construction work: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: ModernizationRequest
+  code: ENG-03
+  name: "Modernization Request"
+  department: Engineering
+  info: "Asks for equipment or an area to be upgraded."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                         [bold]MODERNIZATION REQUEST[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], request to upgrade the instrumentation in the following department: [form]
+
+     Reason for request: [form]
+
+     List of upgrades:
+     • [form]
+     • [form]
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: ConstructionPermit
+  code: ENG-04
+  name: "Construction Permit"
+  department: Engineering
+  info: "Permits construction work in an area."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                           [bold]CONSTRUCTION PERMIT[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], authorize the redevelopment of the following part of the station: [form]
+
+     Reason for redevelopment: [form]
+
+     Agreed scope of redevelopment: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]

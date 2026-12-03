@@ -5,6 +5,11 @@
   name: job-name-brigmedic
   description: job-description-brigmedic
   playTimeTracker: JobBrigmedic
+  # Kestrel: Brigmedic is removed from Kestrel. Kept as a prototype because Goob's maps place its
+  # spawn points, lockers and gear. Hidden from job preferences and the ID console, and
+  # whitelist-only (nobody is whitelisted), so it can't be joined on any map.
+  setPreference: false
+  whitelisted: true
   requirements:
   - !type:DepartmentTimeRequirement
     department: Medical

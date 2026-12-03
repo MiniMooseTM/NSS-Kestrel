@@ -913,17 +913,17 @@
 - type: latheRecipe
   parent: BaseNeckClothingRecipe
   id: ClothingNeckTieRed
-  result: ClothingNeckTieRed
+  result: KestrelAccessoryTieRed # Kestrel - was ClothingNeckTieRed
 
 - type: latheRecipe
   parent: BaseNeckClothingRecipe
   id: ClothingNeckTieDet
-  result: ClothingNeckTieDet
+  result: KestrelAccessoryTieDet # Kestrel - was ClothingNeckTieDet
 
 - type: latheRecipe
   parent: BaseNeckClothingRecipe
   id: ClothingNeckTieSci
-  result: ClothingNeckTieSci
+  result: KestrelAccessoryTieSci # Kestrel - was ClothingNeckTieSci
 
 # Scarfs
 - type: latheRecipe

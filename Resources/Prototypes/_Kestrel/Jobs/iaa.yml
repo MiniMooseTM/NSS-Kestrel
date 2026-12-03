@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Internal Affairs Agent, ported from Starlight
+# (github.com/ss14Starlight/space-station-14, Resources/Prototypes/_Starlight/Roles/Jobs/Representatives/iaa.yml).
+#
+# Changes from Starlight, because Kestrel (Goob) doesn't have these:
+# - No roleType / rules fields, and no "Iterator" trait requirement.
+# - Supervisors use a Kestrel string (no Magistrate or NT Rep department here).
+# - Headset uses Security + Common keys (Starlight's NT and Law channels don't exist here).
+# - Belt clipboard is the normal BoxFolderClipboard.
+# - Loadouts only include groups that exist in Kestrel.
+# The job sits in the Command department (see Roles/Jobs/departments.yml, marked # Kestrel).
+
+- type: job
+  id: IAA
+  name: job-name-iaa
+  description: job-description-iaa
+  playTimeTracker: JobIAA
+  requirements:
+  - !type:DepartmentTimeRequirement
+    department: Command
+    time: 36000 # 10h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 36000 # 10h
+  startingGear: IAAGear
+  icon: "JobIconIAA"
+  supervisors: job-supervisors-iaa
+  displayWeight: 3
+  access:
+  - IAA
+  - Brig
+  - Maintenance
+  - GenpopEnter
+  - GenpopLeave
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MindShieldImplant ]
+
+- type: playTimeTracker
+  id: JobIAA
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconIAA
+  icon:
+    sprite: /Textures/_Kestrel/Interface/Misc/iaa_job_icon.rsi
+    state: IAA
+  jobName: job-name-iaa
+
+- type: startingGear
+  id: IAAGear
+  equipment:
+    id: IAAPDA
+    eyes: ClothingEyesGlassesSunglasses
+    ears: ClothingHeadsetIAA
+    belt: BoxFolderClipboard
+  inhand:
+  - BriefcaseIAAFilled
+
+- type: chameleonOutfit
+  id: IAAChameleonOutfit
+  job: IAA
+  equipment:
+    eyes: ClothingEyesGlassesSunglasses
+
+# Loadouts
+
+- type: roleLoadout
+  id: JobIAA
+  groups:
+  - GroupTankHarness # for Vox
+  - IAANeck
+  - IAAJumpsuit
+  - CommonBackpack
+  - IAAShoes
+  - Trinkets
+  - KestrelAccessories
+  - Survival
+  - GroupSpeciesBreathTool
+
+- type: loadoutGroup
+  id: IAAJumpsuit
+  name: loadout-group-iaa-jumpsuit
+  loadouts:
+  - LawyerJumpsuit
+  - LawyerJumpskirt
+  - LawyerJumpsuitBlue
+  - LawyerJumpskirtBlue
+  - LawyerJumpsuitPurple
+  - LawyerJumpskirtPurple
+  - LawyerJumpsuitRed
+  - LawyerJumpskirtRed
+  - LawyerJumpsuitGood
+  - LawyerJumpskirtGood
+
+- type: loadoutGroup
+  id: IAANeck
+  name: loadout-group-iaa-neck
+  minLimit: 0
+  loadouts:
+  - LawyerNeck
+
+- type: loadoutGroup
+  id: IAAShoes
+  name: loadout-group-iaa-shoes
+  minLimit: 0
+  loadouts:
+  - LaceupShoes
+  - BlackShoes

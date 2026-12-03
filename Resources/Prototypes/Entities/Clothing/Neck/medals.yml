@@ -3,6 +3,7 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckBronzeheart
+  categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalBronzeheart
   name: bronzeheart medal
   description: Given to crewmates for exemplary bravery in the face of danger.
   components:
@@ -29,6 +30,7 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckGoldmedal
+  categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalGold
   name: gold medal of crewmanship
   description: Given to crewmates who display excellent crewmanship.
   components:
@@ -57,6 +59,7 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckCargomedal
+  categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalCargo
   name: cargo medal
   description: Given for the best work in the cargo department.
   components:
@@ -83,6 +86,7 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckEngineermedal
+  categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalEngineer
   name: engineer medal
   description: Given for the best work in the engineering department.
   components:
@@ -109,6 +113,7 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckMedicalmedal
+  categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalMedical
   name: medical medal
   description: Given for the best work in the medical department.
   components:
@@ -135,6 +140,7 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckSciencemedal
+  categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalScience
   name: science medal
   description: Given for the best work in the science department.
   components:
@@ -161,6 +167,7 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckSecuritymedal
+  categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalSecurity
   name: security medal
   description: Given for the best work in the security department.
   components:
@@ -187,6 +194,7 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckClownmedal
+  categories: [ HideSpawnMenu ] # Kestrel - replaced by KestrelAccessoryMedalClown
   name: clown medal
   description: Given for the best joke in the universe. HONK!
   components:

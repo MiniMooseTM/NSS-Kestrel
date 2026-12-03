@@ -1,0 +1,563 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: the Corporate Regulations charged at the sentencing console.
+#
+# Adapted from Aurorastation's law list (code/modules/law, AGPL-3.0). Numbers follow Aurora's i101 etc.
+# Edit freely: add, remove or re-balance regulations here, no code changes needed.
+#   code:            what players see (e.g. CR-101)
+#   severity:        Low, Medium or High (groups the list; highest charge decides the case's severity)
+#   minBrigMinutes / maxBrigMinutes: brig time range. 60 or more = hold until transfer
+#                    (brig timers can't run past 59:59; Aurora's 90 became 60 here).
+#   minFine / maxFine: fine range in credits. 0/0 = can't be settled with a fine.
+#   felony:          a conviction counts as a felony.
+#
+# All charges in a case are added together, then capped at hold-until-transfer.
+
+# --- Low severity (misdemeanours) ---
+
+- type: kestrelRegulation
+  id: KestrelRegulation101
+  code: CR-101
+  name: "Trespassing"
+  description: "To access an area not permitted by one's ID card, or without express permission from a crew member with access. Disregarding engineering or security tape is an offense."
+  severity: Low
+  minBrigMinutes: 3
+  maxBrigMinutes: 10
+  minFine: 120
+  maxFine: 145
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation102
+  code: CR-102
+  name: "Petty Theft"
+  description: "To take mundane items from areas one does not have access to, or items belonging to others or to the facility. Includes theft of up to 500 credits; for more, see CR-220 Fraud."
+  severity: Low
+  minBrigMinutes: 3
+  maxBrigMinutes: 10
+  minFine: 60
+  maxFine: 85
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation103
+  code: CR-103
+  name: "Minor Assault"
+  description: "To use, or threaten, physical force against someone without intent to kill or seriously injure. Includes easily repairable damage to a free synthetic's chassis."
+  severity: Low
+  minBrigMinutes: 4
+  maxBrigMinutes: 10
+  minFine: 175
+  maxFine: 245
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation104
+  code: CR-104
+  name: "Battery"
+  description: "To have unwanted physical contact with someone, even where the contact is not violent."
+  severity: Low
+  minBrigMinutes: 2
+  maxBrigMinutes: 8
+  minFine: 120
+  maxFine: 155
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation105
+  code: CR-105
+  name: "Indecent Exposure or Hooliganism"
+  description: "To be intentionally and publicly unclothed, or to disrupt the peace of the facility and its staff."
+  severity: Low
+  minBrigMinutes: 5
+  maxBrigMinutes: 8
+  minFine: 85
+  maxFine: 120
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation107
+  code: CR-107
+  name: "Misuse of Public Radio Channels"
+  description: "To repeatedly broadcast unimportant, untrue, or insignificant messages on the common radio frequency."
+  severity: Low
+  minBrigMinutes: 3
+  maxBrigMinutes: 3
+  minFine: 60
+  maxFine: 85
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation108
+  code: CR-108
+  name: "Violation of Injunction"
+  description: "To violate the terms of an injunction issued by Security or Internal Affairs."
+  severity: Low
+  minBrigMinutes: 5
+  maxBrigMinutes: 10
+  minFine: 145
+  maxFine: 180
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation109
+  code: CR-109
+  name: "Slandering a Head of Staff"
+  description: "To make a slanderous and untrue claim about a Head of Staff."
+  severity: Low
+  minBrigMinutes: 5
+  maxBrigMinutes: 10
+  minFine: 85
+  maxFine: 145
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation110
+  code: CR-110
+  name: "Slander or Verbal Abuse"
+  description: "To spread false rumours to damage someone's reputation, or to use racially or species-based offensive language."
+  severity: Low
+  minBrigMinutes: 3
+  maxBrigMinutes: 5
+  minFine: 25
+  maxFine: 250
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation111
+  code: CR-111
+  name: "Failure to Execute an Order"
+  description: "To ignore or disregard a superior's valid orders."
+  severity: Low
+  minBrigMinutes: 5
+  maxBrigMinutes: 15
+  minFine: 180
+  maxFine: 200
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation113
+  code: CR-113
+  name: "Animal Cruelty"
+  description: "To inflict unnecessary suffering or harm upon animals with malicious intent."
+  severity: Low
+  minBrigMinutes: 5
+  maxBrigMinutes: 10
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation114
+  code: CR-114
+  name: "Vandalism"
+  description: "To deliberately damage or deface the facility without malicious intent. Includes easily repairable damage to Company-owned synthetics, up to disabling the chassis."
+  severity: Low
+  minBrigMinutes: 3
+  maxBrigMinutes: 10
+  minFine: 120
+  maxFine: 180
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation115
+  code: CR-115
+  name: "Threat of Murder or Serious Injury"
+  description: "To threaten to kill or seriously injure an employee."
+  severity: Low
+  minBrigMinutes: 3
+  maxBrigMinutes: 10
+  minFine: 175
+  maxFine: 200
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation116
+  code: CR-116
+  name: "Disrespect to the Dead"
+  description: "To abuse the bodies of dead or previously dead employees."
+  severity: Low
+  minBrigMinutes: 5
+  maxBrigMinutes: 10
+  minFine: 120
+  maxFine: 180
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation117
+  code: CR-117
+  name: "Excessive Use of Force in Detainment"
+  description: "To use more force than required to subdue a suspect."
+  severity: Low
+  minBrigMinutes: 5
+  maxBrigMinutes: 10
+  minFine: 120
+  maxFine: 180
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation118
+  code: CR-118
+  name: "Violation of Privacy Regulations"
+  description: "To intentionally leak private parts of employee records or financial information to unauthorised personnel."
+  severity: Low
+  minBrigMinutes: 3
+  maxBrigMinutes: 10
+  minFine: 145
+  maxFine: 190
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation119
+  code: CR-119
+  name: "Illegal Search"
+  description: "To search an employee or workplace without a search warrant, clearance, or probable cause."
+  severity: Low
+  minBrigMinutes: 3
+  maxBrigMinutes: 10
+  minFine: 145
+  maxFine: 190
+  felony: false
+
+- type: kestrelRegulation
+  id: KestrelRegulation120
+  code: CR-120
+  name: "Littering"
+  description: "To discard waste improperly in public areas."
+  severity: Low
+  minBrigMinutes: 3
+  maxBrigMinutes: 7
+  minFine: 15
+  maxFine: 75
+  felony: false
+
+# --- Medium severity (felonies) ---
+
+- type: kestrelRegulation
+  id: KestrelRegulation201
+  code: CR-201
+  name: "Failure to Execute an Order with Serious Consequences"
+  description: "To ignore or disregard a superior's valid orders, causing serious damage to property or life."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation202
+  code: CR-202
+  name: "Resisting Arrest or Sparking a Manhunt"
+  description: "To refuse to cooperate with an officer making a proper arrest, or to cause a manhunt by hiding from Security."
+  severity: Medium
+  minBrigMinutes: 5
+  maxBrigMinutes: 20
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation203
+  code: CR-203
+  name: "Suicide Attempt"
+  description: "To attempt or threaten suicide. Sentencing is at the discretion of Security and Medical; the priority is the employee's care."
+  severity: Medium
+  minBrigMinutes: 0
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation204
+  code: CR-204
+  name: "Abuse of Confiscated Equipment"
+  description: "To take and use equipment confiscated as evidence."
+  severity: Medium
+  minBrigMinutes: 10
+  maxBrigMinutes: 30
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation205
+  code: CR-205
+  name: "Illegal Detention, Arrest, or Holding"
+  description: "To arrest, brig, or punish an employee without proper cause or reason."
+  severity: Medium
+  minBrigMinutes: 10
+  maxBrigMinutes: 15
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation206
+  code: CR-206
+  name: "Neglect of Duty"
+  description: "To fail to perform one's job to a satisfactory standard."
+  severity: Medium
+  minBrigMinutes: 10
+  maxBrigMinutes: 15
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation207
+  code: CR-207
+  name: "Infiltration"
+  description: "To attempt to enter, or to enter, a high-security area without authorisation."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation208
+  code: CR-208
+  name: "Assault"
+  description: "To cause severe injury to another employee, or irreparable damage to a free synthetic's chassis."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 30
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation209
+  code: CR-209
+  name: "Escaping From Confinement"
+  description: "To escape from confinement while serving a non-permanent sentence."
+  severity: Medium
+  minBrigMinutes: 10
+  maxBrigMinutes: 30
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation210
+  code: CR-210
+  name: "Unlawful Modification of AI or Cyborg Laws"
+  description: "To modify the laws of a cyborg or artificial intelligence without need, proper access, or authority."
+  severity: Medium
+  minBrigMinutes: 20
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation211
+  code: CR-211
+  name: "Sedition"
+  description: "To incite rebellion, or to rally against the established chain of command."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation212
+  code: CR-212
+  name: "Contraband"
+  description: "To possess, use, or distribute contraband items, including illegal drugs."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 20
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation213
+  code: CR-213
+  name: "Sabotage"
+  description: "To hinder the work of the staff or the facility with malicious intent. Includes irreparable damage to, or unauthorised wiping of, Company-owned synthetics."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 30
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation214
+  code: CR-214
+  name: "Exceeding Official Powers"
+  description: "To act beyond what the chain of command allows."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 20
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation215
+  code: CR-215
+  name: "Grand Theft"
+  description: "To steal items that are dangerous, of high value, or of a sensitive nature, including Company-owned synthetics and classified research."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation216
+  code: CR-216
+  name: "Organising a Breakout"
+  description: "To attempt to free, or to free, prisoners from the brig or other holding areas."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 30
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation217
+  code: CR-217
+  name: "Illegal Blocking of Areas"
+  description: "To make an area inaccessible to those with appropriate access."
+  severity: Medium
+  minBrigMinutes: 10
+  maxBrigMinutes: 25
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation218
+  code: CR-218
+  name: "Use of Excessive Force"
+  description: "To put a victim in critical condition in defence of oneself or others, or to seriously injure a suspect while detaining them, including dragging them while they have open wounds."
+  severity: Medium
+  minBrigMinutes: 10
+  maxBrigMinutes: 25
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation219
+  code: CR-219
+  name: "Mistreatment of Prisoners"
+  description: "To act, or cause an act, that endangers a non-hostile prisoner's wellbeing."
+  severity: Medium
+  minBrigMinutes: 10
+  maxBrigMinutes: 25
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation220
+  code: CR-220
+  name: "Fraud"
+  description: "To steal, or use deliberate deception to obtain, more than 500 credits. For less, see CR-102 Petty Theft; for items of equivalent value, see CR-215 Grand Theft."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 20
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation221
+  code: CR-221
+  name: "Gross Negligence"
+  description: "To show a severe lack of diligence or disregard for safe conduct that causes, or will cause, serious harm to people or property."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 20
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation222
+  code: CR-222
+  name: "Unregistered Synthetic"
+  description: "To operate as a synthetic intelligence on Company property without registration, or with a registration tag that has been tampered with or disabled."
+  severity: Medium
+  minBrigMinutes: 10
+  maxBrigMinutes: 30
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation223
+  code: CR-223
+  name: "Kidnapping of a Free Synthetic"
+  description: "To take away or transport a free synthetic intelligence against its will."
+  severity: Medium
+  minBrigMinutes: 15
+  maxBrigMinutes: 25
+  felony: true
+
+# --- High severity (felonies) ---
+
+- type: kestrelRegulation
+  id: KestrelRegulation301
+  code: CR-301
+  name: "Murder"
+  description: "To kill, or attempt to kill, someone with premeditated malicious intent."
+  severity: High
+  minBrigMinutes: 60
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation302
+  code: CR-302
+  name: "Manslaughter"
+  description: "To kill someone without malice or forethought."
+  severity: High
+  minBrigMinutes: 20
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation303
+  code: CR-303
+  name: "Mutiny"
+  description: "To openly rebel against, or attempt to remove, command staff with violent intent."
+  severity: High
+  minBrigMinutes: 60
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation304
+  code: CR-304
+  name: "Kidnapping and Hostage Taking"
+  description: "To take away or transport a victim against their will."
+  severity: High
+  minBrigMinutes: 60
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation305
+  code: CR-305
+  name: "Terrorist Acts"
+  description: "To engage in maliciously destructive actions that seriously threaten the staff or the facility."
+  severity: High
+  minBrigMinutes: 60
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation306
+  code: CR-306
+  name: "Assaulting a Head of Staff"
+  description: "To assault a Head of Staff, causing severe injury."
+  severity: High
+  minBrigMinutes: 20
+  maxBrigMinutes: 40
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation307
+  code: CR-307
+  name: "Escaping From Holding Until Transfer"
+  description: "To escape, or attempt to escape, from the brig or another holding area while held until transfer."
+  severity: High
+  minBrigMinutes: 60
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation308
+  code: CR-308
+  name: "Corporate Espionage"
+  description: "To act as an agent of a rival corporation, hostile government, or anti-Company group, including the theft or leaking of classified research."
+  severity: High
+  minBrigMinutes: 60
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation310
+  code: CR-310
+  name: "Automacide"
+  description: "To wilfully, unlawfully, and permanently terminate or wipe a free synthetic intelligence."
+  severity: High
+  minBrigMinutes: 20
+  maxBrigMinutes: 60
+  felony: true
+
+- type: kestrelRegulation
+  id: KestrelRegulation311
+  code: CR-311
+  name: "Fytocide"
+  description: "To wilfully, unlawfully, and permanently kill two thirds or more of the nymphs in a diona gestalt."
+  severity: High
+  minBrigMinutes: 20
+  maxBrigMinutes: 60
+  felony: true

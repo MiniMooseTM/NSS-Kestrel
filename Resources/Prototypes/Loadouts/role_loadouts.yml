@@ -12,6 +12,7 @@
   - CaptainShoes # Goobstation
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - CaptainJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -33,6 +34,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - HoPJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -67,6 +69,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - PassengerJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -86,6 +89,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - BartenderJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -103,6 +107,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - ServiceWorkerJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -123,6 +128,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - ChefJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -140,6 +146,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - LibrarianJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -158,6 +165,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - LawyerJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -181,6 +189,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - ChaplainJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -201,6 +210,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - JanitorJobTrinkets
   - Animals # Goobstation?
   - GroupSpeciesBreathTool
@@ -220,6 +230,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - BotanistJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -241,6 +252,7 @@
   - Glasses
   - SurvivalClown
   - Trinkets
+  - KestrelAccessories # Kestrel
   - ClownJobTrinkets
   - Animals # Goobstation
   # Goobstation - EE Plasmeme Change.
@@ -264,6 +276,7 @@
   - Glasses
   - SurvivalMime
   - Trinkets
+  - KestrelAccessories # Kestrel
   - MimeJobTrinkets
   - Animals # Goobstation
   # Goobstation - EE Plasmeme Change.
@@ -283,6 +296,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - MusicianJobTrinkets
   - Instruments
   - Animals
@@ -306,6 +320,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - QuartermasterJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -327,6 +342,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - CargoTechnicianJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -347,6 +363,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - SalvageSpecialistJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -368,6 +385,7 @@
   - ChiefEngineerShoes
   - SurvivalExtended
   - Trinkets
+  - KestrelAccessories # Kestrel
   - ChiefEngineerJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -384,6 +402,7 @@
   - StationEngineerBackpack
   - SurvivalExtended
   - Trinkets
+  - KestrelAccessories # Kestrel
   - TechnicalAssistantJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -404,6 +423,7 @@
   - StationEngineerID
   - SurvivalExtended
   - Trinkets
+  - KestrelAccessories # Kestrel
   - StationEngineerJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -424,6 +444,7 @@
   - AtmosphericTechnicianShoes
   - SurvivalExtended
   - Trinkets
+  - KestrelAccessories # Kestrel
   - AtmosphericTechnicianJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -447,6 +468,8 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
+  - KestrelAccessoriesScience # Kestrel
   - ResearchDirectorJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -460,7 +483,7 @@
   groups:
   - GroupTankHarness
   - ScientistHead
-  - ScientistNeck
+  # - ScientistNeck # Kestrel - science tie moved to KestrelAccessoriesScience
   - ScientistJumpsuit
   - ScientistBackpack
   - ScientistOuterClothing
@@ -470,6 +493,8 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
+  - KestrelAccessoriesScience # Kestrel
   - ScientistJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -487,6 +512,8 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
+  - KestrelAccessoriesScience # Kestrel
   - ResearchAssistantJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -510,6 +537,8 @@
   - SecurityGloves #goob
   - SurvivalSecurity
   - Trinkets
+  - KestrelAccessories # Kestrel
+  - KestrelAccessoriesSecurity # Kestrel
   - HeadofSecurityJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolSecurity
@@ -533,6 +562,8 @@
   - SecurityGloves #goob
   - SurvivalSecurity
   - Trinkets
+  - KestrelAccessories # Kestrel
+  - KestrelAccessoriesSecurity # Kestrel
   - WardenJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolSecurity
@@ -556,6 +587,8 @@
   - SecurityBelt
   - SurvivalSecurity
   - Trinkets
+  - KestrelAccessories # Kestrel
+  - KestrelAccessoriesSecurity # Kestrel
   - SecurityJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolSecurity
@@ -568,13 +601,15 @@
   id: JobDetective
   groups:
   - DetectiveHead
-  - DetectiveNeck
+  # - DetectiveNeck # Kestrel - detective tie moved to KestrelAccessoriesSecurity
   - DetectiveJumpsuit
   - SecurityBackpack
   - DetectiveOuterClothing
   - SecurityShoes
   - SurvivalSecurity
   - Trinkets
+  - KestrelAccessories # Kestrel
+  - KestrelAccessoriesSecurity # Kestrel
   - DetectiveJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolSecurity
@@ -594,6 +629,8 @@
   - SecurityNeck
   - SecurityOuterClothing # Goobstation - Why not.
   - Trinkets
+  - KestrelAccessories # Kestrel
+  - KestrelAccessoriesSecurity # Kestrel
   - SecurityCadetJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolSecurity
@@ -618,6 +655,7 @@
  # - MedicalEyewear #Goobstation - Spawns with medichem hud
   - SurvivalMedical
   - Trinkets
+  - KestrelAccessories # Kestrel
   - ChiefMedicalOfficerJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolMedical
@@ -641,6 +679,7 @@
   - MedicalEyewear
   - SurvivalMedical
   - Trinkets
+  - KestrelAccessories # Kestrel
   - MedicalDoctorJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolMedical
@@ -658,6 +697,7 @@
   - MedicalEyewear
   - SurvivalMedical
   - Trinkets
+  - KestrelAccessories # Kestrel
   - MedicalInternJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolMedical
@@ -679,6 +719,7 @@
   - MedicalShoes
   - SurvivalMedical
   - Trinkets
+  - KestrelAccessories # Kestrel
   - ChemistJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolMedical
@@ -701,6 +742,7 @@
   - MedicalEyewear
   - SurvivalMedical
   - Trinkets
+  - KestrelAccessories # Kestrel
   - ParamedicJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathToolMedical
@@ -720,6 +762,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - ReporterJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool
@@ -737,6 +780,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - KestrelAccessories # Kestrel
   - PsychologistJobTrinkets
   - Animals # Goobstation
   - GroupSpeciesBreathTool

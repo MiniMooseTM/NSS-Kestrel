@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: sentencing console, adapted from Aurorastation's sentencing computer.
+# Security insert the suspect's ID, tick the Corporate Regulations broken, and pass sentence.
+# The charges go on the suspect's criminal record, and an incident report is printed. Using the
+# report on a brig timer starts the sentence.
+# Code: KestrelSentencingConsoleSystem (server), KestrelSentencingConsoleWindow (client).
+# Regulations: Resources/Prototypes/_Kestrel/Sentencing/regulations.yml
+
+- type: entity
+  parent: BaseComputer
+  id: KestrelComputerSentencing
+  name: sentencing console
+  description: Files incident reports against the Corporate Regulations and prints them for the brig, and keeps each crewmember's conviction history.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: explosive
+    - map: ["computerLayerKeys"]
+      state: security_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  # Security, Internal Affairs or the Captain can open the menu (each list is an "or").
+  # The server then checks per action: sentencing needs Security, expunging needs Captain or IAA access.
+  - type: AccessReader
+    access: [["Security"], ["IAA"], ["Captain"]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.KestrelSentencingConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.KestrelSentencingConsoleUiKey.Key:
+        type: KestrelSentencingConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  # The suspect's ID card goes here: click the console with the card.
+  - type: ItemSlots
+    slots:
+      suspect_id:
+        name: kestrel-sentencing-id-slot
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        ejectOnBreak: true
+        swap: false
+        whitelist:
+          components:
+          - IdCard
+  - type: ContainerContainer
+    containers:
+      suspect_id: !type:ContainerSlot
+      board: !type:Container
+  - type: KestrelSentencingConsole
+  - type: Computer
+    board: KestrelSentencingComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 4.0
+    color: "#3c5eb5"
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: KestrelSentencingComputerCircuitboard
+  name: sentencing console board
+  description: A computer printed circuit board for a sentencing console.
+  components:
+  - type: Sprite
+    state: cpu_security
+  - type: ComputerBoard
+    prototype: KestrelComputerSentencing
+
+# The printed incident report. Use it on a brig timer to start the sentence.
+- type: entity
+  parent: Paper
+  id: KestrelSentencingReport
+  name: incident report
+  description: A printed incident report from a sentencing console. Use it on a brig timer to start the sentence.
+  components:
+  - type: KestrelSentencingReport

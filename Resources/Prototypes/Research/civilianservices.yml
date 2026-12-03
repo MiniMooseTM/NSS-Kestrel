@@ -65,6 +65,7 @@
   - SurveillanceWirelessCameraMonitorCircuitboard
   - TelecomServerCircuitboard
   - HolopadMachineCircuitboard
+  - KestrelPrinterDocMachineCircuitboard # Kestrel: document printer
   # Goobstation R&D Console rework start
   position: 1,4
   technologyPrerequisites:

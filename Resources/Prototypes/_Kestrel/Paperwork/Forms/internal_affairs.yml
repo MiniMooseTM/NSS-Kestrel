@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Internal Affairs forms for the document printer. Texts originally from Starlight
+# (https://github.com/ss14Starlight/space-station-14).
+#
+# One form = one entry. To add a form, copy an entry and change it:
+#   id:         unique name (no spaces)
+#   code:       short reference shown in the list, e.g. IAA-07
+#   name:       the title
+#   department: which filter it appears under (any text; a new department appears automatically)
+#   info:       when to use it (the "?" button)
+#   text: |     the paper text, indented 4 spaces under "text:". Spacing is kept exactly.
+#               [form] [signature] [check] [datetime] all work.
+# Optional:
+#   emagged: true     only listed on an emagged printer
+#   paper: Paper      print on plain paper instead of the NT-CC paper
+
+- type: kestrelForm
+  id: AuditReport
+  code: IAA-01
+  name: "Audit Report"
+  department: Internal Affairs
+  info: "The Internal Affairs Agent's findings from an audit or investigation."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ─────────────────────────────────────────
+    ⠀⠀               [bold]AUDIT REPORT[/bold]
+     ─────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], during the course of an internal audit requested by [form] for the reason of [form], found the following irregularities: [form]
+
+     I also report the following: [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: NoticeOfSummons
+  code: IAA-02
+  name: "Notice of Summons"
+  department: Internal Affairs
+  info: "Orders a crew member to appear for questioning or a hearing."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ────────────────────────────────────────
+    ⠀⠀                         [bold]NOTICE OF SUMMONS[/bold]
+     ────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+    ⠀[form] is hereby asked by [signature] to appear at [form], without delay.
+
+     Reason: [form]
+
+    ⠀[italic]This is an official notice. Penalties may apply for failure to appear.[/italic]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: RequestForReleaseOfDocuments
+  code: IAA-03
+  name: "Request for Release of Documents"
+  department: Internal Affairs
+  info: "Asks for records or documents to be released."
+  text: |2
+                              [head=3]NT-CC Consortium Services[/head]
+
+                   [center][color=#1f75bb][italic][bold]   OFFICIAL CENTCOMM DOCUMENTATION[/bold][/italic][/color][/center]
+     ──────────────────────────────────────────
+    ⠀⠀                  [bold]REQUEST FOR RELEASE OF DOCUMENTS[/bold]
+     ──────────────────────────────────────────
+      Date and Time: [datetime]
+     Document Compiler: [signature]
+
+     I, [signature], request a copy of the following document(s), in order to verify compliance with Standard Operating Procedures and/or Corporate Law.
+
+     Documents sought:
+
+    ⠀ • [form]
+    ⠀ • [form]
+    ⠀ • [form]
+
+     ────────────────────────────────────────
+    ⠀                      [italic]Place for Stamps and/or Signatures[/italic]
+
+- type: kestrelForm
+  id: Injunction
+  code: IAA-04
+  name: "Injunction"
+  department: Internal Affairs
+  info: "Orders a crew member to stop an action pending Internal Affairs review."
+  text: |
+                             [head=3]NT-CENTRAL COMMAND[/head]
+
+                [center][color=#1f75bb][italic][bold]   OFFICIAL COMMAND DOCUMENTATION[/bold][/italic][/color][/center]
+      ────────────────────────────────────────
+      ⠀⠀                               [bold]INJUNCTION[/bold]
+      ────────────────────────────────────────
+      Date and Time: [datetime]
+      Document Compiler: [signature]
+      Position: [form]
+
+      With the authority invested in me by the Central Command Sector Administration, I, [signature], order the following injunction.
+
+      [form]
+
+    ⠀Conditions for keeping the anomaly: [form]
+
+    ────────────────────────────────────────

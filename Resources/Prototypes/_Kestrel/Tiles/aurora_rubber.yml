@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Aurorastation's rubber carpet floor. "Durable, easy to clean and provides extra grip.
+# Perfect for industrial settings." Art from Aurora.3 (CC-BY-SA 3.0): icons/turf/flooring/carpet.dmi
+# (rub_carpet) and icons/obj/item/stacks/tiles.dmi (tile_carpet_rubber).
+# Mapping: tile menu, "rubber floor". Pry it up with a crowbar to get a rubber floor tile back.
+
+- type: tile
+  id: FloorKestrelRubber
+  parent: BaseStationTile
+  name: kestrel-tiles-aurora-rubber
+  sprite: /Textures/_Kestrel/Tiles/aurora_rubber.png
+  footstepSounds:
+    collection: FootstepCarpet
+  barestepSounds:
+    collection: BarestepCarpet
+  friction: 1.25 # extra grip
+  itemDrop: KestrelFloorTileItemRubber
+
+- type: stack
+  parent: BaseTileStack
+  id: KestrelFloorTileRubber
+  name: kestrel-stack-rubber-tile
+  spawn: KestrelFloorTileItemRubber
+
+- type: entity
+  parent: FloorTileItemBase
+  id: KestrelFloorTileItemRubber
+  name: rubber floor tile
+  description: A piece of rubber flooring. Durable, easy to clean and provides extra grip.
+  components:
+  - type: Sprite
+    sprite: _Kestrel/Objects/Tiles/rubber_tile.rsi
+    state: icon
+  - type: Item
+    heldPrefix: dark # in-hand: borrows the dark steel tile's in-hand art
+  - type: FloorTile
+    outputs:
+    - Plating
+    - FloorKestrelRubber
+  - type: Stack
+    stackType: KestrelFloorTileRubber

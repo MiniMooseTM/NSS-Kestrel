@@ -1,0 +1,152 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Accessory versions of Goob's neck-slot medals (Entities/Clothing/Neck/medals.yml and _Goobstation/.../Neck/medals.yml).
+# Old ids are redirected here in Resources/migration.yml. Sprites are Goob's neck sprites for now;
+# chest sprites and award binding come in phase 5.
+
+- type: entity
+  parent: KestrelAccessoryMedalBase
+  id: KestrelAccessoryMedalBronzeheart
+  name: bronzeheart medal
+  description: Given to crewmates for exemplary bravery in the face of danger.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Medals/bronzeheart.rsi
+    state: icon
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+    playerSprite:
+      sprite: Clothing/Neck/Medals/bronzeheart.rsi
+      state: equipped-NECK
+
+- type: entity
+  parent: KestrelAccessoryMedalBase
+  id: KestrelAccessoryMedalGold
+  name: gold medal of crewmanship
+  description: Given to crewmates who display excellent crewmanship.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Medals/gold.rsi
+    state: icon
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+    playerSprite:
+      sprite: Clothing/Neck/Medals/gold.rsi
+      state: equipped-NECK
+  - type: StealTarget
+    stealGroup: ClothingNeckGoldmedal # same steal objective as the Goob medal
+
+- type: entity
+  parent: KestrelAccessoryMedalBase
+  id: KestrelAccessoryMedalCargo
+  name: cargo medal
+  description: Given for the best work in the cargo department.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Medals/cargomedal.rsi
+    state: icon
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+    playerSprite:
+      sprite: Clothing/Neck/Medals/cargomedal.rsi
+      state: equipped-NECK
+
+- type: entity
+  parent: KestrelAccessoryMedalBase
+  id: KestrelAccessoryMedalEngineer
+  name: engineer medal
+  description: Given for the best work in the engineering department.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Medals/engineermedal.rsi
+    state: icon
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+    playerSprite:
+      sprite: Clothing/Neck/Medals/engineermedal.rsi
+      state: equipped-NECK
+
+- type: entity
+  parent: KestrelAccessoryMedalBase
+  id: KestrelAccessoryMedalMedical
+  name: medical medal
+  description: Given for the best work in the medical department.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Medals/medicalmedal.rsi
+    state: icon
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+    playerSprite:
+      sprite: Clothing/Neck/Medals/medicalmedal.rsi
+      state: equipped-NECK
+
+- type: entity
+  parent: KestrelAccessoryMedalBase
+  id: KestrelAccessoryMedalScience
+  name: science medal
+  description: Given for the best work in the science department.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Medals/sciencemedal.rsi
+    state: icon
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+    playerSprite:
+      sprite: Clothing/Neck/Medals/sciencemedal.rsi
+      state: equipped-NECK
+
+- type: entity
+  parent: KestrelAccessoryMedalBase
+  id: KestrelAccessoryMedalSecurity
+  name: security medal
+  description: Given for the best work in the security department.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Medals/securitymedal.rsi
+    state: icon
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+    playerSprite:
+      sprite: Clothing/Neck/Medals/securitymedal.rsi
+      state: equipped-NECK
+
+- type: entity
+  parent: KestrelAccessoryMedalBase
+  id: KestrelAccessoryMedalClown
+  name: clown medal
+  description: Given for the best joke in the universe. HONK!
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Medals/clownmedal.rsi
+    state: icon
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+    playerSprite:
+      sprite: Clothing/Neck/Medals/clownmedal.rsi
+      state: equipped-NECK
+  - type: StealTarget
+    stealGroup: ClothingNeckClownmedal # same steal objective as the Goob medal
+
+- type: entity
+  parent: KestrelAccessoryMedalBase
+  id: KestrelAccessoryMedalMime
+  name: medal of mimery
+  description: Given to crewmates who display excellent mimery.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Neck/Medals/mimemedal.rsi
+    state: icon
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+    playerSprite:
+      sprite: _Goobstation/Clothing/Neck/Medals/mimemedal.rsi
+      state: equipped-NECK

@@ -1,0 +1,176 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Brig lockers: like the prisoner (genpop) lockers, but driven by a brig timer instead of a prisoner ID.
+# Link with a multitool: timer "Start" -> locker "Lock", timer "Timer" -> locker "Unlock".
+# Security can still lock and unlock them by hand (use that for hold-until-transfer).
+
+- type: entity
+  parent: LockerBaseSecure
+  id: KestrelLockerBrig
+  name: brig locker
+  description: Holds an inmate's belongings. It locks when the cell's brig timer starts and unlocks when the sentence is served.
+  suffix: 1
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: genpop
+    stateDoorOpen: genpop_open
+    stateDoorClosed: genpop_door_1
+  - type: AccessReader
+    access: [["Security"]]
+  - type: Lock
+    locked: false
+  - type: EntityStorage
+    open: True
+  - type: KestrelSignalLock
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PolygonShape
+          radius: 0.01
+          vertices:
+          - -0.25,-0.48
+          - 0.25,-0.48
+          - 0.25,0.48
+          - -0.25,0.48
+        mask:
+        - Impassable
+        - TableLayer
+        - LowImpassable
+        layer:
+        - BulletImpassable
+        - Opaque
+        density: 75
+        hard: True
+        restitution: 0
+        friction: 0.4
+
+- type: entity
+  parent: KestrelLockerBrig
+  id: KestrelLockerBrig2
+  suffix: 2
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_2
+
+- type: entity
+  parent: KestrelLockerBrig
+  id: KestrelLockerBrig3
+  suffix: 3
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_3
+
+- type: entity
+  parent: KestrelLockerBrig
+  id: KestrelLockerBrig4
+  suffix: 4
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_4
+
+- type: entity
+  parent: KestrelLockerBrig
+  id: KestrelLockerBrig5
+  suffix: 5
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_5
+
+- type: entity
+  parent: KestrelLockerBrig
+  id: KestrelLockerBrig6
+  suffix: 6
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_6
+
+- type: entity
+  parent: KestrelLockerBrig
+  id: KestrelLockerBrig7
+  suffix: 7
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_7
+
+- type: entity
+  parent: KestrelLockerBrig
+  id: KestrelLockerBrig8
+  suffix: 8
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_8
+
+- type: entity
+  parent: BaseWallLocker
+  id: KestrelLockerWallBrig
+  name: brig wall locker
+  description: Holds an inmate's belongings. It locks when the cell's brig timer starts and unlocks when the sentence is served.
+  suffix: 1
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: genpop
+    stateDoorOpen: genpop_open
+    stateDoorClosed: genpop_door_1
+  - type: AccessReader
+    access: [["Security"]]
+  - type: Lock
+    locked: false
+  - type: EntityStorage
+    open: True
+  - type: KestrelSignalLock
+
+- type: entity
+  parent: KestrelLockerWallBrig
+  id: KestrelLockerWallBrig2
+  suffix: 2
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_2
+
+- type: entity
+  parent: KestrelLockerWallBrig
+  id: KestrelLockerWallBrig3
+  suffix: 3
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_3
+
+- type: entity
+  parent: KestrelLockerWallBrig
+  id: KestrelLockerWallBrig4
+  suffix: 4
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_4
+
+- type: entity
+  parent: KestrelLockerWallBrig
+  id: KestrelLockerWallBrig5
+  suffix: 5
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_5
+
+- type: entity
+  parent: KestrelLockerWallBrig
+  id: KestrelLockerWallBrig6
+  suffix: 6
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_6
+
+- type: entity
+  parent: KestrelLockerWallBrig
+  id: KestrelLockerWallBrig7
+  suffix: 7
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_7
+
+- type: entity
+  parent: KestrelLockerWallBrig
+  id: KestrelLockerWallBrig8
+  suffix: 8
+  components:
+  - type: EntityStorageVisuals
+    stateDoorClosed: genpop_door_8

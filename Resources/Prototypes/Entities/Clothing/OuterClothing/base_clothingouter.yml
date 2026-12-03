@@ -29,6 +29,8 @@
   # Goobstation edit end
   - type: Sprite
     state: icon
+  - type: KestrelAccessoryHolder # Kestrel - uniform accessories (no ties on jackets)
+    allowedCategories: [ Medal, Armband, Badge, Holster, Webbing ] # Kestrel
 
 - type: entity
   abstract: true

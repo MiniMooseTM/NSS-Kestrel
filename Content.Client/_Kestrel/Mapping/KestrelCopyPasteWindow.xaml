@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Kestrel: copy/paste mapping tool window. Opened with F12 or the "copypaste" console command.
+     The controls are public because KestrelCopyPasteSystem wires them up and updates them. -->
+<DefaultWindow xmlns="https://spacestation14.io"
+               Title="{Loc 'kestrel-copypaste-window-title'}"
+               MinSize="320 0">
+    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+        <BoxContainer Orientation="Horizontal">
+            <Button Name="CopyButton" Access="Public" Text="{Loc 'kestrel-copypaste-window-copy'}" ToggleMode="True" HorizontalExpand="True" />
+            <Button Name="PasteButton" Access="Public" Text="{Loc 'kestrel-copypaste-window-paste'}" ToggleMode="True" HorizontalExpand="True" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal">
+            <Button Name="RotateButton" Access="Public" Text="{Loc 'kestrel-copypaste-window-rotate'}" HorizontalExpand="True" />
+            <Button Name="FlipHButton" Access="Public" Text="{Loc 'kestrel-copypaste-window-flip-h'}" HorizontalExpand="True" />
+            <Button Name="FlipVButton" Access="Public" Text="{Loc 'kestrel-copypaste-window-flip-v'}" HorizontalExpand="True" />
+        </BoxContainer>
+        <Label Name="TransformLabel" Access="Public" />
+        <CheckBox Name="LockCheckBox" Access="Public" Text="{Loc 'kestrel-copypaste-window-lock'}" />
+        <Button Name="UndoButton" Access="Public" HorizontalExpand="True" />
+        <Label Name="HintLabel" Access="Public" FontColorOverride="#d3d3d3" />
+        <Label Name="StatusLabel" Access="Public" />
+    </BoxContainer>
+</DefaultWindow>

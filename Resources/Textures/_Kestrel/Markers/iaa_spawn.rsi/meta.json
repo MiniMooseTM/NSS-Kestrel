@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "taken from the game | jobicon: taken from the game; green: taken from the game; iaa: by Rinary1(Github) | Ported from Starlight (github.com/ss14Starlight/space-station-14) for NSS-Kestrel",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "jobicon"
+    },
+    {
+      "name": "green"
+    },
+    {
+      "name": "iaa"
+    }
+  ]
+}

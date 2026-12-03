@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: how a coat rack is built and taken apart. Same shape as the bookshelf graph.
+
+- type: constructionGraph
+  id: KestrelCoatRack
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity {}
+      edges:
+        - to: coatrack
+          completed:
+            - !type:SnapToGrid { }
+          steps:
+            - material: WoodPlank
+              amount: 3
+              doAfter: 2
+    - node: coatrack
+      entity: KestrelCoatRack
+      edges:
+        - to: start
+          completed:
+            - !type:EmptyAllContainers # drop whatever is hanging before the rack disappears
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank # a stack; amount sets its size
+              amount: 3
+          steps:
+            - tool: Prying
+              doAfter: 2

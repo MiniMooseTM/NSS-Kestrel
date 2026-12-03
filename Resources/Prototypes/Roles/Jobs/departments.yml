@@ -80,6 +80,7 @@
   - NanotrasenRepresentative # Goobstation
   - NanotrasenCareerTrainer # Goobstation
   - CentralCommandOfficial
+  - IAA # Kestrel - Internal Affairs Agent (ported from Starlight, replaces Lawyer/NT Rep)
   - CBURN
   - ERTLeader
   - ERTChaplain

@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: locked doors for Internal Affairs. Same pattern as Goob's Command doors:
+# the airlock holds a door-electronics board, and the board's AccessReader decides who opens it.
+# Opens for: the IAA access level (the IAA job's ID, and all-access IDs). Emags work as normal.
+# Sprites: Goob's Command airlocks recoloured to the IAA locker's black/grey/red, in
+# Textures/_Kestrel/Structures/Doors/Airlocks/{Standard,Glass}/iaa.rsi.
+
+- type: entity
+  parent: DoorElectronics
+  id: DoorElectronicsIAA
+  suffix: IAA, Locked
+  components:
+  - type: AccessReader
+    access: [["IAA"]]
+
+- type: entity
+  parent: AirlockCommand
+  id: AirlockIAALocked
+  suffix: IAA, Locked
+  components:
+  - type: Sprite
+    sprite: _Kestrel/Structures/Doors/Airlocks/Standard/iaa.rsi
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsIAA ]
+
+- type: entity
+  parent: AirlockCommandGlass
+  id: AirlockIAAGlassLocked
+  suffix: IAA, Locked
+  components:
+  - type: Sprite
+    sprite: _Kestrel/Structures/Doors/Airlocks/Glass/iaa.rsi
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsIAA ]
+
+- type: entity
+  parent: AirlockIAALocked
+  id: AirlockMaintIAALocked
+  components:
+  - type: Sprite
+    sprite: Structures/Doors/Airlocks/Standard/maint.rsi

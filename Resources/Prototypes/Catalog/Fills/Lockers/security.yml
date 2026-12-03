@@ -79,69 +79,64 @@
   table: !type:AllSelector
     children:
     - id: FlashlightSeclite
-      prob: 0.8
     #- id: WeaponDisabler # Goobstation (Disablers in belts)
     - id: ClothingUniformJumpsuitSecGrey
-      prob: 0.3
     - id: ClothingHeadHelmetBasic
     - id: ClothingOuterArmorBasic
     #- id: ClothingBeltSecurityFilled Goob, see GroupSelector below
     - id: Flash
-      prob: 0.5
     - id: ClothingEyesGlassesSecurity
     # - id: ClothingHeadsetSecurity, Goob, over ear headsets
     - id: ClothingHandsGlovesColorBlack
     - id: ClothingShoesBootsJack
-    - id: WeaponMeleeNeedle
-      prob: 0.1
     #- id: HoloprojectorSecurity, Goobstation, it's in every belt
     #  prob: 0.6
     - id: BookSpaceLaw
-      prob: 0.5
     - id: ClothingHeadsetAltSecurityRegular # Goobstation
     - id: PanicButton # Goobstation
     - id: PepperSpray # Goobstation
+    - id: KestrelMagazinePistolRubber
+      amount: 2
     # Goobstation - Martial Arts - start
     - !type:GroupSelector
       children:
       - id: ClothingBeltSecurityFilled
         weight: 0.5
-      - id: ClothingBeltCorporateJudoFilled
-        weight: 0.5
-    # Goobstation - Martial Arts - end
 
+# Kestrel: Brigmedic is removed, so its locker spawns empty. The prototype stays because Goob's
+# maps place it. (FillLockerBrigmedic below is commented out; pointing at it crashed round start.)
 - type: entity
   id: LockerBrigmedicFilled
   suffix: Brigmedic, Filled
   parent: LockerBrigmedic
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage: !type:NestedSelector
-        tableId: FillLockerBrigmedic
+#  components:
+#  - type: EntityTableContainerFill
+#    containers:
+#      entity_storage: !type:NestedSelector
+#        tableId: FillLockerBrigmedic
 
-- type: entityTable
-  id: FillLockerBrigmedic
-  table: !type:AllSelector
-    children:
-    - id: ClothingEyesGlassesSecurity
-    - id: WeaponDisabler
-    - id: TrackingImplanter
-      amount: 2
+#- type: entityTable
+# id: FillLockerBrigmedic
+# table: !type:AllSelector
+#   children:
+#   - id: ClothingEyesGlassesSecurity
+#   - id: WeaponDisabler
+#   - id: TrackingImplanter
+#     amount: 2
     # Goob start
-    - id: BoxAutoinjectorCartidges
-    - id: ClothingBackpackDuffelSurgeryFilled
-    - id: ClothingHandsGlovesLatex
-    - id: OxygenTankFilled
-    - id: NitrogenTankFilled
-    - id: MedkitOxygenFilled
-    - id: MedkitAdvancedFilled
-    - id: BoxSyringe
-    - id: BoxBodyBag
+#   - id: BoxAutoinjectorCartidges
+#   - id: ClothingBackpackDuffelSurgeryFilled
+#   - id: ClothingHandsGlovesLatex
+#   - id: OxygenTankFilled
+#   - id: NitrogenTankFilled
+#   - id: MedkitOxygenFilled
+#   - id: MedkitAdvancedFilled
+#   - id: BoxSyringe
+#   - id: BoxBodyBag
       # Goob end
-    - id: UndeterminedVoidsuitBrigMed
-    - id: ClothingUniformJumpskirtOfLife
-      prob: 0.1
+#   - id: UndeterminedVoidsuitBrigMed
+#   - id: ClothingUniformJumpskirtOfLife
+#     prob: 0.1
 
     #- id: MedkitFilled # Goob
     #- !type:GroupSelector
@@ -177,7 +172,7 @@
     children:
     - id: ClothingEyesGlassesNoir
     - id: ClothingHeadHatDetGadget
-    - id: ClothingNeckTieDet
+    - id: KestrelAccessoryTieDet # Kestrel - was ClothingNeckTieDet
     - !type:GroupSelector #Goob, if you want the other one, get it from detvend
       children:
       - id: ClothingOuterVestDetective
@@ -199,7 +194,7 @@
     - id: BloodTrak # Goobstation
     - id: Betty # Goobstation
     - id: BoxTapeRecorder # DeltaV
-    - id: PoliceBaton # Goobstation
+    - id: Stunbaton # Goobstation (Kestrel: fixed id, lowercase "b")
     - id: ObraDinnClock # Goobstation
 
 - type: entity

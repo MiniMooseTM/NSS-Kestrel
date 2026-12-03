@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: vending prices. Item prototype id: price in credits.
+# Anything not listed costs the machine's defaultPrice (priced_vending_machines.yml). 0 = free.
+# To find an item's id: look in the machine's inventory file
+# (Resources/Prototypes/Catalog/VendingMachines/Inventories/), or spawn menu / entity tooltip.
+
+- type: kestrelVendPrices
+  id: Default
+  prices:
+    # Cigarette machine (default 15)
+    CigPackMixed: 20
+    CigarCase: 60
+    SmokingPipeFilledTobacco: 30
+    Vape: 40
+    Matchbox: 2
+    PackPaperRollingFilters: 3
+    CheapLighter: 3
+    Lighter: 10
+    FlippoLighter: 25
+    # Hot drinks (default 4)
+    DrinkCafeLatte: 6
+    # Soft drinks (default 5)
+    DrinkFourteenLokoCan: 8

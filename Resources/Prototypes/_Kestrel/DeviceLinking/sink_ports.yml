@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Ports for KestrelSignalLock (brig lockers).
+- type: sinkPort
+  id: KestrelLock
+  name: signal-port-name-kestrel-lock
+  description: signal-port-description-kestrel-lock
+
+- type: sinkPort
+  id: KestrelUnlock
+  name: signal-port-name-kestrel-unlock
+  description: signal-port-description-kestrel-unlock

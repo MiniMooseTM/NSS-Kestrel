@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Kestrel.Vending; // Kestrel
 using Content.Shared.Emag.Components;
 using Robust.Shared.Prototypes;
 using System.Linq;
@@ -212,14 +213,14 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
     /// <param name="itemId">The prototype ID of the item</param>
     /// <param name="throwItem">Whether the item should be thrown in a random direction after ejection</param>
     /// <param name="vendComponent"></param>
-    public void TryEjectVendorItem(EntityUid uid, InventoryType type, string itemId, bool throwItem, EntityUid? user = null, VendingMachineComponent? vendComponent = null)
+    public bool TryEjectVendorItem(EntityUid uid, InventoryType type, string itemId, bool throwItem, EntityUid? user = null, VendingMachineComponent? vendComponent = null) // Kestrel: returns whether it vended
     {
         if (!Resolve(uid, ref vendComponent))
-            return;
+            return false; // Kestrel
 
         if (vendComponent.Ejecting || vendComponent.Broken || !_receiver.IsPowered(uid))
         {
-            return;
+            return false; // Kestrel
         }
 
         var entry = GetEntry(uid, itemId, type, vendComponent);
@@ -228,14 +229,14 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
         {
             Popup.PopupClient(Loc.GetString("vending-machine-component-try-eject-invalid-item"), uid);
             Deny((uid, vendComponent));
-            return;
+            return false; // Kestrel
         }
 
         if (entry.Amount <= 0)
         {
             Popup.PopupClient(Loc.GetString("vending-machine-component-try-eject-out-of-stock"), uid);
             Deny((uid, vendComponent));
-            return;
+            return false; // Kestrel
         }
 
         // Start Ejecting, and prevent users from ordering while anim playing
@@ -251,6 +252,7 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
         UpdateUI((uid, vendComponent));
         TryUpdateVisualState((uid, vendComponent));
         Audio.PlayPredicted(vendComponent.SoundVend, uid, user);
+        return true; // Kestrel
     }
 
     public void Deny(Entity<VendingMachineComponent?> entity, EntityUid? user = null)
@@ -317,7 +319,22 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
     {
         if (IsAuthorized(uid, sender, component))
         {
-            TryEjectVendorItem(uid, type, itemId, component.CanShoot, sender, component);
+            // Kestrel: priced vending machines (KestrelVendingSystem) can refuse the sale here,
+            // and take payment once the item is actually vending.
+            var attempt = new KestrelVendPurchaseAttemptEvent(sender, type, itemId);
+            RaiseLocalEvent(uid, ref attempt);
+            if (attempt.Cancelled)
+            {
+                Deny((uid, component), sender);
+                return;
+            }
+
+            if (TryEjectVendorItem(uid, type, itemId, component.CanShoot, sender, component))
+            {
+                var purchased = new KestrelVendPurchasedEvent(sender, type, itemId);
+                RaiseLocalEvent(uid, ref purchased);
+            }
+            // End Kestrel
         }
     }
 

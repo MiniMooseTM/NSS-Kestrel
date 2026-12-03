@@ -1,5 +1,6 @@
 ﻿using Content.Client.UserInterface.RichText;
 using Robust.Client.UserInterface.RichText;
+using Content.Client._Kestrel.Paper; // Kestrel
 
 namespace Content.Client.RichText;
 
@@ -24,7 +25,8 @@ public static class UserFormattableTags
         // Starlight paperwork edit
         typeof(FormTagHandler), //
         typeof(SignatureTagHandler),
-        typeof(CheckTagHandler)
+        typeof(CheckTagHandler),
+        typeof(DateTimeTagHandler), // Kestrel: [datetime]
         // Starlight paperwork end
     ];
 }

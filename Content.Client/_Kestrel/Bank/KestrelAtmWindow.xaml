@@ -1,0 +1,53 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Kestrel: ATM window, adapted from New Frontiers' BankATMMenu.xaml
+     (Content.Client/_NF/Bank/UI, AGPL-3.0, Copyright (c) 2024 New Frontiers Contributors).
+     Added: the inserted ID card, PIN entry, and setting a PIN. -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+            xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+            SetSize="340 330"
+            MinSize="340 330">
+    <BoxContainer Margin="10 4 10 4" Orientation="Vertical" SeparationOverride="4">
+        <!-- Card -->
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'kestrel-atm-card-label'}" StyleClasses="LabelKeyText" />
+            <Label Name="CardLabel" HorizontalExpand="True" ClipText="True" />
+            <Button Name="EjectButton" Text="{Loc 'kestrel-atm-eject'}" />
+        </BoxContainer>
+
+        <!-- Balance -->
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'kestrel-atm-balance-label'}" StyleClasses="LabelKeyText" />
+            <Label Name="BalanceLabel" />
+        </BoxContainer>
+
+        <!-- PIN entry, only while the account is locked -->
+        <BoxContainer Name="PinBox" Orientation="Horizontal" Visible="False" SeparationOverride="4">
+            <LineEdit Name="PinEdit" HorizontalExpand="True" PlaceHolder="{Loc 'kestrel-atm-pin-placeholder'}" />
+            <Button Name="PinButton" Text="{Loc 'kestrel-atm-pin-enter'}" />
+        </BoxContainer>
+
+        <!-- Withdraw -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <LineEdit Name="WithdrawEdit" HorizontalExpand="True" PlaceHolder="{Loc 'kestrel-atm-amount-placeholder'}" />
+            <Button Name="WithdrawButton" Text="{Loc 'kestrel-atm-withdraw'}" />
+        </BoxContainer>
+
+        <!-- Deposit -->
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'kestrel-atm-deposit-label'}" StyleClasses="LabelKeyText" />
+            <Label Name="DepositLabel" HorizontalExpand="True" />
+            <Button Name="DepositButton" Text="{Loc 'kestrel-atm-deposit'}" />
+        </BoxContainer>
+
+        <!-- Set or remove a PIN, only while unlocked -->
+        <BoxContainer Name="SetPinBox" Orientation="Vertical" Visible="False">
+            <Label Name="SetPinHint" StyleClasses="LabelSubText" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <LineEdit Name="NewPinEdit" HorizontalExpand="True" PlaceHolder="{Loc 'kestrel-atm-newpin-placeholder'}" />
+                <Button Name="SetPinButton" Text="{Loc 'kestrel-atm-pin-set-button'}" />
+            </BoxContainer>
+        </BoxContainer>
+
+        <Control VerticalExpand="True" />
+    </BoxContainer>
+</controls:FancyWindow>

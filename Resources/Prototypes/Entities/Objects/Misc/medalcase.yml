@@ -27,12 +27,12 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: ClothingNeckGoldmedal
-        - id: ClothingNeckBronzeheart
-        - id: ClothingNeckCargomedal
-        - id: ClothingNeckEngineermedal
-        - id: ClothingNeckMedicalmedal
-        - id: ClothingNeckSciencemedal
-        - id: ClothingNeckSecuritymedal
-        - id: ClothingNeckClownmedal
-        - id: ClothingNeckMimemedal # goob
+        - id: KestrelAccessoryMedalGold # Kestrel - was ClothingNeckGoldmedal
+        - id: KestrelAccessoryMedalBronzeheart # Kestrel - was ClothingNeckBronzeheart
+        - id: KestrelAccessoryMedalCargo # Kestrel - was ClothingNeckCargomedal
+        - id: KestrelAccessoryMedalEngineer # Kestrel - was ClothingNeckEngineermedal
+        - id: KestrelAccessoryMedalMedical # Kestrel - was ClothingNeckMedicalmedal
+        - id: KestrelAccessoryMedalScience # Kestrel - was ClothingNeckSciencemedal
+        - id: KestrelAccessoryMedalSecurity # Kestrel - was ClothingNeckSecuritymedal
+        - id: KestrelAccessoryMedalClown # Kestrel - was ClothingNeckClownmedal
+        - id: KestrelAccessoryMedalMime # goob (Kestrel - was ClothingNeckMimemedal)

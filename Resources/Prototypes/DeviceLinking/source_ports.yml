@@ -81,13 +81,13 @@
   id: Timer
   name: signal-port-name-timer-trigger
   description: signal-port-description-timer-trigger
-  defaultLinks: [ AutoClose, On, Open, Forward, Trigger, Timer ]
+  defaultLinks: [ AutoClose, On, Open, Forward, Trigger, Timer, KestrelUnlock ] # Kestrel: brig lockers
 
 - type: sourcePort
   id: Start
   name: signal-port-name-timer-start
   description: signal-port-description-timer-start
-  defaultLinks: [ Close, Off ]
+  defaultLinks: [ Close, Off, KestrelLock ] # Kestrel: brig lockers
 
 - type: sourcePort
   id: Output

@@ -1,0 +1,167 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: Internal Affairs Agent gear, ported from Starlight (github.com/ss14Starlight/space-station-14).
+# Sprites are in Textures/_Kestrel/... (CC-BY-SA-3.0, credited in each meta.json).
+
+# ID card and PDA
+
+- type: entity
+  parent: [ IDCardStandard, BaseSecurityLawyerContraband ]
+  id: IAAIDCard
+  name: internal affairs agent ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: silver
+    - sprite: _Kestrel/Objects/Misc/iaa_id_card.rsi
+      state: stripe_top
+      color: "#dd1b7a"
+    - sprite: _Kestrel/Objects/Misc/iaa_id_card.rsi
+      state: stripe_bottom
+      color: "#96064c"
+    - sprite: _Kestrel/Interface/Misc/iaa_job_icon.rsi
+      offset: -0.09375, 0.0625 # 3 pixels left, 2 pixels up
+      state: IAA
+  - type: Item
+    heldPrefix: silver
+  - type: PresetIdCard
+    job: IAA
+
+- type: entity
+  parent: BasePDA
+  id: IAAPDA
+  name: internal affairs agent PDA
+  description: Corporation and profit are best friends.
+  components:
+  - type: Pda
+    id: IAAIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-lawyer
+  - type: PdaBorderColor
+    borderColor: "#6f6192"
+  - type: Icon
+    state: pda-lawyer
+
+# Headset
+
+- type: entity
+  parent: [ ClothingHeadset, BaseSecurityLawyerContraband ]
+  id: ClothingHeadsetIAA
+  name: internal affairs agent headset
+  description: A headset for internal affairs agents to hear the captain's last words.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeySecurity
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/servicesecurity.rsi
+
+# Stamp and briefcase
+
+- type: entity
+  name: internal affairs agent's rubber stamp
+  parent: [ RubberStampBase, BaseSecurityLawyerContraband ]
+  id: RubberStampIAA
+  description: A rubber stamp for stamping important documents. For when you want your fax to CC to have that bit more authority.
+  categories: [ DoNotMap ]
+  components:
+  - type: Stamp
+    stampedName: "Internal Affairs Agent"
+    stampedColor: "#33CC33"
+    stampState: "paper_stamp-ok"
+  - type: Sprite
+    sprite: _Kestrel/Objects/Misc/iaa_stamp.rsi
+    state: stamp-iaa
+
+- type: entity
+  id: BriefcaseIAAFilled
+  parent: BriefcaseBrown
+  suffix: IAA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Paper
+        - id: Pen
+        - id: RubberStampIAA
+        - id: Flash
+
+# Locker
+
+- type: entity
+  id: LockerIAA
+  parent: LockerBaseSecure
+  name: internal affairs agent's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Kestrel/Structures/Storage/iaa_locker.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: iaa
+    stateDoorOpen: nanotrasen-black_open
+    stateDoorClosed: iaa_door
+  - type: AccessReader
+    access: [["IAA"]]
+  - type: WiresPanelSecurity
+    securityLevel: medSecurity
+
+- type: entity
+  id: LockerIAAFilled
+  suffix: Filled
+  parent: LockerIAA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingEyesGlassesSunglasses
+        - id: ClothingUniformJumpsuitLawyerBlue
+        - id: ClothingUniformJumpskirtLawyerBlue
+        - id: ClothingUniformJumpsuitLawyerBlack
+        - id: ClothingUniformJumpskirtLawyerBlack
+        - id: ClothingShoesBootsLaceup
+        - id: ClothingHeadsetIAA
+        - id: BookSpaceLaw
+        - id: LuxuryPen
+        - id: BoxFolderClipboard
+        - id: BriefcaseBrown # Empty
+        - id: BoxTapeRecorder
+
+# Mapping: sign, nav beacon, spawn point
+
+- type: entity
+  parent: BaseSign
+  id: SignIAA
+  name: internal affairs sign
+  description: A sign indicating Internal Affairs and their impending audit of your department.
+  components:
+  - type: Sprite
+    sprite: _Kestrel/Structures/Wallmounts/iaa_sign.rsi
+    state: iaa
+
+- type: entity
+  parent: DefaultStationBeaconCommand
+  id: DefaultStationBeaconIAA
+  suffix: Internal Affairs
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-internal-affairs
+
+- type: entity
+  id: SpawnPointIAA
+  parent: SpawnPointJobBase
+  name: internal affairs agent
+  components:
+  - type: SpawnPoint
+    job_id: IAA
+  - type: Sprite
+    sprite: _Kestrel/Markers/iaa_spawn.rsi
+    layers:
+    - state: green
+    - state: iaa
+    - state: jobicon

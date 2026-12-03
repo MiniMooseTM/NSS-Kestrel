@@ -12,7 +12,7 @@
     ClothingUniformJumpsuitScientistFormal: 3
     ClothingOuterCoatRnd: 3
     ClothingShoesColorWhite: 3
-    ClothingNeckTieSci: 3
+    KestrelAccessoryTieSci: 3 # Kestrel - was ClothingNeckTieSci
     ClothingHeadsetScience: 3
     ClothingMaskGas: 3
     ClothingOuterWinterSci: 2

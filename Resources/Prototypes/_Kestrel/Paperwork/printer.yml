@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: document printer. Aurora-style forms list; sprite and paper art from Starlight
+# (https://github.com/ss14Starlight/space-station-14).
+# The forms are in Forms/ (one entry per form). The printer keeps its own paper stock: use blank
+# paper or paper sheets on it to refill. The board is researchable (Audio-Visual Communication)
+# and printed at the circuit imprinter.
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: KestrelPrinterDoc
+  name: document printer
+  description: Bureaucratic perfection. Stores a database of NanoTrasen forms and prints them, as long as it has paper.
+  components:
+  - type: Sprite
+    sprite: _Kestrel/Structures/Machines/doc_printer.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+    - state: idle
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: WiresVisuals
+  - type: WiresPanel
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 25
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Machine
+    board: KestrelPrinterDocMachineCircuitboard
+  - type: ActivatableUI
+    key: enum.KestrelFormPrinterUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.KestrelFormPrinterUiKey.Key:
+        type: KestrelFormPrinterBoundUserInterface
+  - type: KestrelFormPrinter
+  - type: Pullable
+  - type: StaticPrice
+    price: 800
+
+- type: entity
+  id: KestrelPrinterDocMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: document printer machine board
+  description: A machine printed circuit board for a document printer.
+  components:
+  - type: MachineBoard
+    prototype: KestrelPrinterDoc
+    stackRequirements:
+      Steel: 3
+      Manipulator: 1
+      Glass: 1
+
+# Printed at the circuit imprinter once Audio-Visual Communication is researched
+# (added to Goob's ServiceBoards pack and that technology, both marked # Kestrel).
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: KestrelPrinterDocMachineCircuitboard
+  icon: { sprite: _Kestrel/Structures/Machines/doc_printer.rsi, state: icon }
+  result: KestrelPrinterDocMachineCircuitboard
+
+# NT-CC branded paper that printed documents use (NanoTrasen + Central Command header).
+- type: entity
+  name: nt-cc paper
+  parent: Paper
+  id: KestrelPaperNTCC
+  description: A single unit of bureaucracy, branded with the logos of NanoTrasen and Central Command.
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _Kestrel/Objects/Misc/paper_ntcc.rsi
+      state: paper_ntcc
+    - sprite: _Kestrel/Objects/Misc/paper_ntcc.rsi
+      state: paper_ntcc_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - sprite: Objects/Misc/bureaucracy.rsi
+      state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: PaperVisuals
+    backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
+    contentMargin: 0.0, 0.0, 0.0, 0.0
+    headerImagePath: "/Textures/_Kestrel/Interface/Paper/paper_heading_nt_cc_logos.png"
+    headerMargin: 0.0, 0.0, 0.0, 0.0

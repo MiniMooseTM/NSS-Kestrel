@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: vending machines that charge.
+#
+# Each is Goob's machine plus KestrelVendPricedComponent, so Goob's own machines stay free (job
+# vendors, uniforms...). Map these "Priced" versions where you want people to pay.
+# Prices: the price list (Resources/Prototypes/_Kestrel/Vending/prices.yml) first, then the
+# machine's defaultPrice below for anything not listed. Paying: cash in the machine's slot first,
+# then the account of the ID card the buyer carries. Sales go to the Service budget.
+# Code: KestrelVendingSystem (server).
+#
+# To make another machine priced: copy one of these, change the first parent and the id.
+
+- type: entity
+  id: KestrelVendPricedBase
+  abstract: true
+  components:
+  - type: KestrelVendPriced
+  # Cash slot: click the machine with credits to put them in. Change stays in the slot; take it
+  # out with the eject verb (right-click).
+  - type: ItemSlots
+    slots:
+      vend_cash:
+        name: kestrel-vend-cash-slot
+        insertSound: /Audio/Machines/scanning.ogg
+        ejectSound: /Audio/Machines/tray_eject.ogg
+        ejectOnBreak: true
+        swap: false
+        whitelist:
+          components:
+          - Cash
+  - type: ContainerContainer
+    containers:
+      vend_cash: !type:ContainerSlot
+
+# ---- Cigarettes: 15 cr unless listed ----
+
+- type: entity
+  parent: [VendingMachineCigs, KestrelVendPricedBase]
+  id: KestrelVendingMachineCigs
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 15
+
+# ---- Hot drinks: 4 cr unless listed ----
+
+- type: entity
+  parent: [VendingMachineCoffee, KestrelVendPricedBase]
+  id: KestrelVendingMachineCoffee
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 4
+
+# ---- Soft drinks: 5 cr unless listed ----
+
+- type: entity
+  parent: [VendingMachineCola, KestrelVendPricedBase]
+  id: KestrelVendingMachineCola
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachineColaBlack, KestrelVendPricedBase]
+  id: KestrelVendingMachineColaBlack
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachineColaRed, KestrelVendPricedBase]
+  id: KestrelVendingMachineColaRed
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachineSpaceUp, KestrelVendPricedBase]
+  id: KestrelVendingMachineSpaceUp
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachineSoda, KestrelVendPricedBase]
+  id: KestrelVendingMachineSoda
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachineStarkist, KestrelVendPricedBase]
+  id: KestrelVendingMachineStarkist
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachineShamblersJuice, KestrelVendPricedBase]
+  id: KestrelVendingMachineShamblersJuice
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachinePwrGame, KestrelVendPricedBase]
+  id: KestrelVendingMachinePwrGame
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachineDrGibb, KestrelVendPricedBase]
+  id: KestrelVendingMachineDrGibb
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachineSmite, KestrelVendPricedBase]
+  id: KestrelVendingMachineSmite
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+- type: entity
+  parent: [VendingMachineSovietSoda, KestrelVendPricedBase]
+  id: KestrelVendingMachineSovietSoda
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 5
+
+# ---- Snacks: 6 cr unless listed ----
+
+- type: entity
+  parent: [VendingMachineSnack, KestrelVendPricedBase]
+  id: KestrelVendingMachineSnack
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 6
+
+- type: entity
+  parent: [VendingMachineSnackBlue, KestrelVendPricedBase]
+  id: KestrelVendingMachineSnackBlue
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 6
+
+- type: entity
+  parent: [VendingMachineSnackOrange, KestrelVendPricedBase]
+  id: KestrelVendingMachineSnackOrange
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 6
+
+- type: entity
+  parent: [VendingMachineSnackGreen, KestrelVendPricedBase]
+  id: KestrelVendingMachineSnackGreen
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 6
+
+- type: entity
+  parent: [VendingMachineSnackTeal, KestrelVendPricedBase]
+  id: KestrelVendingMachineSnackTeal
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 6
+
+- type: entity
+  parent: [VendingMachineDiscount, KestrelVendPricedBase]
+  id: KestrelVendingMachineDiscount
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 6
+
+- type: entity
+  parent: [VendingMachineChang, KestrelVendPricedBase]
+  id: KestrelVendingMachineChang
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 6
+
+- type: entity
+  parent: [VendingMachineDonut, KestrelVendPricedBase]
+  id: KestrelVendingMachineDonut
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 6
+
+# ---- Games: 25 cr unless listed ----
+
+- type: entity
+  parent: [VendingMachineGames, KestrelVendPricedBase]
+  id: KestrelVendingMachineGames
+  suffix: Priced
+  components:
+  - type: KestrelVendPriced
+    defaultPrice: 25

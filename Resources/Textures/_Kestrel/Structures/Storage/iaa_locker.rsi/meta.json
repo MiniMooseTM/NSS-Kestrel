@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "State based copyright | generic: Taken from tgstation; generic_door: Taken from tgstation; welded: Taken from tgstation; unlocked: Taken from tgstation; locked: Taken from tgstation; nanotrasen-black_open: Taken from tgstation, resprited into NanoTrasen Black by wonderfulnewworld (GitHub); iaa: Taken from tgstation, resprited into IAA by wonderfulnewworld (GitHub); iaa_door: Taken from tgstation, resprited into IAA by wonderfulnewworld (GitHub) | Ported from Starlight (github.com/ss14Starlight/space-station-14) for NSS-Kestrel",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "generic"
+    },
+    {
+      "name": "generic_door"
+    },
+    {
+      "name": "welded"
+    },
+    {
+      "name": "unlocked"
+    },
+    {
+      "name": "locked"
+    },
+    {
+      "name": "nanotrasen-black_open"
+    },
+    {
+      "name": "iaa"
+    },
+    {
+      "name": "iaa_door"
+    }
+  ]
+}

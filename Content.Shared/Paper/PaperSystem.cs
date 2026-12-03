@@ -48,6 +48,7 @@ public sealed partial class PaperSystem : EntitySystem // Goob
         SubscribeLocalEvent<PaperComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<PaperComponent, PaperInputTextMessage>(OnInputTextMessage);
         SubscribeLocalEvent<PaperComponent, PaperSignatureRequestMessage>(OnSignatureRequest); // Starlight-edit
+        SubscribeLocalEvent<PaperComponent, PaperDateTimeRequestMessage>(OnDateTimeRequest); // Kestrel: [datetime], see _Kestrel/Paper/PaperSystem.DateTime.cs
 
         SubscribeLocalEvent<ActivateOnPaperOpenedComponent, PaperWriteEvent>(OnPaperWrite);
         SubscribeLocalEvent<PaperComponent, UseInHandEvent>(OnUseInHand);
@@ -409,6 +410,7 @@ public sealed partial class PaperSystem : EntitySystem // Goob
     {
         return text.Replace("[form]", string.Empty)
                   .Replace("[signature]", string.Empty)
+                  .Replace("[datetime]", string.Empty) // Kestrel
                   .Replace("[check]", "☐");
     }
 

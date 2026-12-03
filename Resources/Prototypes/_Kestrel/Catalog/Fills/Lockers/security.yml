@@ -47,3 +47,44 @@
       amount: 3
     - id: BoxBeanbag             # spare beanbag shells
       amount: 4
+
+# Security Cadet Locker because cadets need love too!
+- type: entity
+  id: LockerSecurityCadetFilled
+  name: security cadet's locker
+  suffix: Filled
+  parent: LockerSecurity
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillLockerSecurityCadet
+
+- type: entityTable
+  id: FillLockerSecurityCadet
+  table: !type:AllSelector
+    children:
+    - id: FlashlightSeclite
+    #- id: WeaponDisabler # Goobstation (Disablers in belts)
+    - id: ClothingUniformJumpsuitSecurityCadet
+    - id: ClothingUniformJumpsuitSecurityCadetNavy
+    - id: ClothingEyesGlassesSecurity
+    - id: ClothingHeadHelmetBasic
+    - id: ClothingOuterArmorBasic
+    #- id: ClothingBeltSecurityFilled Goob, see GroupSelector below
+    - id: Flash
+    - id: SecurityWhistle
+    #- id: ClothingHeadsetSecurity, Goob, over ear headsets # Kestrel: commented out like Goob's; the "," made it an invalid item id, so the locker failed to spawn
+    - id: ClothingHandsGlovesColorBlack
+    - id: ClothingShoesBootsJack
+    #- id: HoloprojectorSecurity, Goobstation, it's in every belt
+    #  prob: 0.6
+    - id: BookSpaceLaw
+    - id: ClothingHeadsetAltSecurityRegular # Goobstation
+    - id: PanicButton # Goobstation
+    - id: PepperSpray # Goobstation
+    # Goobstation - Martial Arts - start
+    - !type:GroupSelector
+      children:
+      - id: ClothingBeltSecurity
+        weight: 0.5

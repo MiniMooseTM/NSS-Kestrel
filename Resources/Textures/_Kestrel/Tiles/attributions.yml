@@ -9,3 +9,8 @@
   license: "CC-BY-SA-3.0"
   copyright: "reinforced_large, dark_preview and tiled_preview from icons/turf/flooring/tiles.dmi, Aurorastation/Aurora.3 at commit 0af897637c7f."
   source: "https://github.com/Aurorastation/Aurora.3/"
+
+- files: [ "aurora_rubber.png" ]
+  license: "CC-BY-SA-3.0"
+  copyright: "rub_carpet from icons/turf/flooring/carpet.dmi, Aurorastation/Aurora.3 (master, November 2026)."
+  source: "https://github.com/Aurorastation/Aurora.3/"

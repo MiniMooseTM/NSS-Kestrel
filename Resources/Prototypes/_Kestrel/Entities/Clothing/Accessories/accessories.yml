@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel uniform accessories. See claude/accessories-plan.md in the project.
+# Categories used so far: Tie, Medal, Armband, Badge, Holster, Webbing.
+# Which clothing accepts which category is set on KestrelAccessoryHolder in Goob's base uniform/outer prototypes.
+# Items are in ties.yml, medals.yml, ... in this folder.
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: KestrelAccessoryBase
+  components:
+  - type: Item
+    size: Tiny
+  - type: KestrelAccessory
+    category: Tie # each accessory base overrides this
+
+- type: entity
+  abstract: true
+  parent: KestrelAccessoryBase
+  id: KestrelAccessoryTieBase
+  components:
+  - type: Item
+    size: Tiny
+    storedRotation: -45
+  - type: KestrelAccessory
+    category: Tie
+    limit: 1
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 25
+
+- type: entity
+  abstract: true
+  parent: KestrelAccessoryBase
+  id: KestrelAccessoryMedalBase
+  components:
+  - type: Item
+    size: Small
+  - type: KestrelAccessory
+    category: Medal
+    limit: 3
+  - type: Tag
+    tags:
+    - Medal # medal cases whitelist this tag
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/handling/accessory_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/_Goobstation/Items/handling/accessory_drop.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/handling/accessory_drop.ogg

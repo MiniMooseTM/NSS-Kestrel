@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kestrel: puts the coat rack in the crafting menu (Furniture tab).
+
+- type: construction
+  id: KestrelCoatRack
+  graph: KestrelCoatRack
+  startNode: start
+  targetNode: coatrack
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked

@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Kestrel: bank administration console window. -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+            xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+            Title="{Loc 'kestrel-bank-console-title'}"
+            SetSize="520 600"
+            MinSize="520 600">
+    <BoxContainer Margin="10 4 10 4" Orientation="Vertical" SeparationOverride="6">
+        <!-- Inserted card and its account -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <Label Name="CardLabel" HorizontalExpand="True" ClipText="True" />
+            <Button Name="EjectButton" Text="{Loc 'kestrel-atm-eject'}" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <Label Name="AccountLabel" HorizontalExpand="True" />
+            <Button Name="OpenAccountButton" Text="{Loc 'kestrel-bank-console-open-button'}" />
+        </BoxContainer>
+        <Label Name="BalanceLabel" />
+        <Label Name="SuspensionLabel" FontColorOverride="#e05a4f" />
+
+        <!-- Funds and suspension, only while the card has an account -->
+        <BoxContainer Name="ActionsBox" Orientation="Vertical" SeparationOverride="4">
+            <Label Text="{Loc 'kestrel-bank-console-funds-header'}" FontColorOverride="#808080" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <LineEdit Name="AmountEdit" MinWidth="90" PlaceHolder="{Loc 'kestrel-atm-amount-placeholder'}" />
+                <OptionButton Name="CounterpartyButton" HorizontalExpand="True" />
+            </BoxContainer>
+            <LineEdit Name="ReasonEdit" HorizontalExpand="True" PlaceHolder="{Loc 'kestrel-bank-console-reason-placeholder'}" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <Button Name="AddButton" Text="{Loc 'kestrel-bank-console-add'}" HorizontalExpand="True" />
+                <Button Name="RemoveButton" Text="{Loc 'kestrel-bank-console-remove'}" HorizontalExpand="True" />
+                <Button Name="SuspendButton" HorizontalExpand="True" />
+            </BoxContainer>
+            <Label Text="{Loc 'kestrel-bank-console-help'}" FontColorOverride="#808080" />
+        </BoxContainer>
+
+        <!-- Transaction history -->
+        <Label Text="{Loc 'kestrel-bank-console-history-header'}" FontColorOverride="#808080" />
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="HistoryBox" Orientation="Vertical" SeparationOverride="2" />
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

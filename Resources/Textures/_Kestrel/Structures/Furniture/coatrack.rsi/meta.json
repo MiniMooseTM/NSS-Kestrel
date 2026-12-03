@@ -1,0 +1,20 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "coatrack and hat taken from Aurorastation at commit https://github.com/Aurorastation/Aurora.3/commit/4c83a7bac48311e4e0fd9449a27980ca35eed7a7 (icons/obj/coatrack.dmi). coat made for NSS-Kestrel by cutting the Space Station 14 labcoat worn sprite (Made by Flareguy for Space Station 14, original base sprite from tgstation at commit https://github.com/tgstation/tgstation/commit/4f6190e2895e09116663ef282d3ce1d8b35c032e) with Aurorastation's coatrack outline mask.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "coatrack"
+        },
+        {
+            "name": "coat"
+        },
+        {
+            "name": "hat"
+        }
+    ]
+}
